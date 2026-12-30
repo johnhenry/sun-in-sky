@@ -5,7 +5,7 @@ See how latitude, date and axial tilt set the path of the sun. Live at https://s
 ## Features
 
 - **Day view**: the sun's altitude through a day, with twilight bands, exact sunrise, sunset and day length, and the compass direction of the sun
-- **Year view**: the noon and midnight altitude for every day of the year
+- **Year view**: the sun's altitude hour by hour across the whole year
 - **3D view**: the planet, its tilted axis and your location, with either the sun or the planet held still
 - **Planets**: all eight, including backwards-spinning Venus and Uranus and Mercury's two-year day
 - **Learn**: twelve short lessons whose buttons set up the app

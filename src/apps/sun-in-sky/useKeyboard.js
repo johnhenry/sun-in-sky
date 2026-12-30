@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { timelineDays } from './solar.js';
 
 const Y_MODES = ['dynamic', 'fixed', 'wide'];
 
@@ -18,7 +17,7 @@ export function useKeyboard({ disabled, viewMode, setViewMode, setYAxisMode, set
         setMinute((minute, world) => {
           const perDay = world.dayLength * 60;
           if (viewMode === 'day') return minute + direction * (perDay / (e.shiftKey ? 24 : 96));
-          return minute + direction * perDay * (e.shiftKey ? Math.max(1, Math.round(timelineDays(world.yearLength) / 12)) : 1);
+          return minute + direction * (e.shiftKey ? perDay : perDay / 12);
         });
       const nudge = (direction) =>
         setLatitude((lat) => Math.max(-90, Math.min(90, lat + direction * (e.shiftKey ? 10 : 1))));
