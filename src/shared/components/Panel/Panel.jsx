@@ -1,111 +1,71 @@
 import { useEffect, useRef } from 'react';
 import './Panel.css';
 
+const FOCUSABLE = 'button:not(:disabled), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+/** On narrow screens the panel covers the app and behaves as a modal dialog. */
+export const isNarrow = () => window.matchMedia?.('(max-width: 768px)').matches ?? false;
+
 /**
- * Base Panel Component
- * Provides expandable/collapsible sidebar functionality
- * Used by both Learn and Challenge panels
+ * Sliding side panel used by Learn and Challenge. Closed panels are inert. Focus
+ * moves into the panel on opening and returns on closing. Tab is trapped only
+ * when the panel covers the app; on wide screens the app stays usable beside it.
  */
-export default function Panel({
-  side = 'left', // 'left' or 'right'
-  isOpen,
-  onToggle,
-  title,
-  icon,
-  accentColor,
-  children,
-  width = 400,
-  showToggleButton = true // Allow hiding the floating edge button
-}) {
+export default function Panel({ side = 'left', isOpen, onClose, title, icon, accentColor, children }) {
   const panelRef = useRef(null);
+  const closeRef = useRef(null);
 
-  // Trap focus when panel is open
   useEffect(() => {
-    if (isOpen && panelRef.current) {
-      const focusableElements = panelRef.current.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-      );
+    if (!isOpen) return undefined;
+    const opener = document.activeElement;
+    const panel = panelRef.current;
+    closeRef.current.focus({ preventScroll: true });
 
-      if (focusableElements.length > 0) {
-        focusableElements[0].focus();
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+        return;
       }
-    }
-  }, [isOpen]);
-
-  // Close on Escape key
-  useEffect(() => {
-    const handleEscape = (e) => {
-      if (e.key === 'Escape' && isOpen) {
-        onToggle();
+      if (e.key !== 'Tab' || !isNarrow()) return;
+      const items = [...panel.querySelectorAll(FOCUSABLE)];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
-
-    if (isOpen) {
-      document.addEventListener('keydown', handleEscape);
-      return () => document.removeEventListener('keydown', handleEscape);
-    }
-  }, [isOpen, onToggle]);
-
-  const panelStyle = {
-    '--panel-width': `${width}px`,
-    '--accent-color': accentColor || '#8c7ae6'
-  };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      // Return focus unless the user has already moved somewhere else.
+      if (panel.contains(document.activeElement) || document.activeElement === document.body) {
+        opener?.focus?.({ preventScroll: true });
+      }
+    };
+  }, [isOpen, onClose]);
 
   return (
     <>
-      {/* Toggle Button (only show if showToggleButton is true) */}
-      {showToggleButton && (
-        <button
-          className={`panel-toggle panel-toggle-${side} ${isOpen ? 'open' : ''}`}
-          onClick={onToggle}
-          aria-label={`${isOpen ? 'Close' : 'Open'} ${title}`}
-          aria-expanded={isOpen}
-          style={{ [side]: isOpen ? `${width}px` : '0' }}
-        >
-          <span className="panel-toggle-icon">{icon}</span>
-          <span className="panel-toggle-text">{title}</span>
-          <span className="panel-toggle-arrow">
-            {side === 'left' ? (isOpen ? '◀' : '▶') : (isOpen ? '▶' : '◀')}
-          </span>
-        </button>
-      )}
-
-      {/* Panel Overlay (mobile only) */}
-      {isOpen && (
-        <div
-          className="panel-overlay"
-          onClick={onToggle}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Panel Content */}
+      {isOpen && <div className="panel-overlay" onClick={onClose} aria-hidden="true" />}
       <aside
         ref={panelRef}
         className={`panel panel-${side} ${isOpen ? 'open' : ''}`}
-        style={panelStyle}
+        style={{ '--accent-color': accentColor }}
         aria-label={title}
-        role="complementary"
+        inert={!isOpen}
       >
-        {/* Panel Header */}
         <div className="panel-header">
           <div className="panel-title">
-            <span className="panel-icon">{icon}</span>
+            <span className="panel-icon" aria-hidden="true">{icon}</span>
             <h2>{title}</h2>
           </div>
-          <button
-            className="panel-close"
-            onClick={onToggle}
-            aria-label={`Close ${title}`}
-          >
-            ✕
-          </button>
+          <button ref={closeRef} className="panel-close" onClick={onClose} aria-label={`Close ${title}`}>✕</button>
         </div>
-
-        {/* Panel Body */}
-        <div className="panel-body">
-          {children}
-        </div>
+        <div className="panel-body">{children}</div>
       </aside>
     </>
   );

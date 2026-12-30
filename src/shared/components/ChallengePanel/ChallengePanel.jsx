@@ -1,382 +1,200 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Panel from '../Panel/Panel';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { getStorageKeys } from '../../utils/localStorage';
 import { BADGES, getBadgeTier } from '../../data/badges';
-import { checkForNewBadges, awardBadge, calculateTotalPoints } from '../../utils/badgeLogic';
+import { QUESTIONS, EMPTY_QUIZ, recordAnswer } from '../../data/quiz';
+import { calculateTotalPoints } from '../../utils/badgeLogic';
 import './ChallengePanel.css';
 
-/**
- * ChallengePanel - Shared quiz and badge panel component
- * @param {boolean} isOpen - Whether the panel is open
- * @param {function} onToggle - Callback to toggle panel
- * @param {Array} questions - Array of question objects with structure:
- *   { id, question, answers: {A, B, C, D}, correctAnswer, explanation }
- * @param {string} appId - App identifier for scoped localStorage
- * @param {boolean} showToggleButton - Whether to show the toggle button
- */
-export default function ChallengePanel({
-  isOpen,
-  onToggle,
-  questions = [],
-  appId = 'app',
-  showToggleButton = true
-}) {
-  const STORAGE_KEYS = getStorageKeys(appId);
-  const [quizState, setQuizState] = useLocalStorage(STORAGE_KEYS.QUIZ_STATE, {
-    totalQuestions: 0,
-    correctAnswers: 0,
-    incorrectAnswers: 0,
-    answeredQuestions: {},
-    streaks: { current: 0, longest: 0 }
-  });
+const KEYS = getStorageKeys('sun-in-sky');
+const NO_BADGES = Object.freeze({ earned: [] });
+const EMPTY = Object.freeze({});
 
-  const [badges, setBadges] = useLocalStorage(STORAGE_KEYS.BADGES, {
-    earned: [],
-    progress: {}
-  });
+/** Random option order, so the answer's position gives nothing away. */
+function shuffle(options) {
+  // Yes/No and True/False read better in their usual order.
+  if (options.length < 3) return options;
+  const result = [...options];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
 
-  const [lessonProgress] = useLocalStorage(STORAGE_KEYS.LESSON_PROGRESS, {});
+export default function ChallengePanel({ isOpen, onClose }) {
+  const [quizState, setQuizState] = useLocalStorage(KEYS.QUIZ_STATE, EMPTY_QUIZ);
+  const [badges, setBadges] = useLocalStorage(KEYS.BADGES, NO_BADGES);
+  const [, setLessonProgress] = useLocalStorage(KEYS.LESSON_PROGRESS, EMPTY);
+  const [, setExploration] = useLocalStorage(KEYS.EXPLORATION, EMPTY);
 
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState(null);
-  const [showFeedback, setShowFeedback] = useState(false);
+  const [options] = useState(() => Object.fromEntries(QUESTIONS.map((q) => [q.id, shuffle(q.options)])));
+  const [heldId, setHeldId] = useState(null); // keeps an answered question on screen
+  const [selected, setSelected] = useState(null);
+  const [result, setResult] = useState(null); // 'correct' | 'incorrect' | null
   const [showBadges, setShowBadges] = useState(false);
-  const [newBadge, setNewBadge] = useState(null);
+  const [confirmReset, setConfirmReset] = useState(false);
 
-  // Get unanswered questions
-  const unansweredQuestions = questions.filter(
-    q => !quizState.answeredQuestions[q.id]
-  );
+  const unanswered = QUESTIONS.filter((q) => !quizState.answeredQuestions[q.id]);
+  const question = QUESTIONS.find((q) => q.id === heldId) ?? unanswered[0];
+  const number = Math.min(QUESTIONS.length - unanswered.length + (result === 'correct' ? 0 : 1), QUESTIONS.length);
 
-  const currentQuestion = unansweredQuestions[currentQuestionIndex];
-
-  // Handle answer selection
-  const handleAnswerSelect = (answerId) => {
-    if (showFeedback) return; // Already answered
-    setSelectedAnswer(answerId);
+  const submit = () => {
+    if (!selected || !question) return;
+    setHeldId(question.id);
+    setResult(selected === question.correctAnswer ? 'correct' : 'incorrect');
+    setQuizState((prev) => recordAnswer(prev, question, selected));
   };
 
-  // Submit answer
-  const handleSubmit = () => {
-    if (!selectedAnswer || !currentQuestion) return;
-
-    const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
-
-    // Show feedback immediately
-    setShowFeedback(true);
-
-    if (isCorrect) {
-      // For correct answers: delay ALL state updates until transition
-      setTimeout(() => {
-        // Calculate new state values FIRST
-        const newStreak = quizState.streaks.current + 1;
-        const newCorrectAnswers = quizState.correctAnswers + 1;
-        const newTotalQuestions = quizState.totalQuestions + 1;
-        const newLongestStreak = Math.max(quizState.streaks.longest, newStreak);
-
-        // Update quiz state with answered question
-        setQuizState(prev => ({
-          ...prev,
-          totalQuestions: newTotalQuestions,
-          correctAnswers: newCorrectAnswers,
-          answeredQuestions: {
-            ...prev.answeredQuestions,
-            [currentQuestion.id]: {
-              selectedAnswer,
-              correct: true,
-              timestamp: new Date().toISOString()
-            }
-          },
-          streaks: {
-            current: newStreak,
-            longest: newLongestStreak
-          }
-        }));
-
-        // Clear UI state
-        setSelectedAnswer(null);
-        setShowFeedback(false);
-        setCurrentQuestionIndex(prev => {
-          const newLength = unansweredQuestions.length - 1;
-          return prev >= newLength ? 0 : prev;
-        });
-
-        // Check for badges with the NEW state values
-        checkBadgesWithState({
-          correctAnswers: newCorrectAnswers,
-          totalQuestions: newTotalQuestions,
-          incorrectAnswers: quizState.incorrectAnswers,
-          answeredQuestions: {
-            ...quizState.answeredQuestions,
-            [currentQuestion.id]: { selectedAnswer, correct: true, timestamp: new Date().toISOString() }
-          },
-          streaks: {
-            current: newStreak,
-            longest: newLongestStreak
-          }
-        });
-      }, 1200);
-    } else {
-      // For incorrect answers: just update stats (don't mark as answered)
-      setQuizState(prev => ({
-        ...prev,
-        totalQuestions: prev.totalQuestions + 1,
-        incorrectAnswers: prev.incorrectAnswers + 1,
-        streaks: {
-          current: 0,
-          longest: prev.streaks.longest
-        }
-      }));
-    }
+  const clearAnswer = () => {
+    setSelected(null);
+    setResult(null);
   };
 
-  // Check if user earned any new badges (with updated state)
-  const checkBadgesWithState = (updatedQuizState) => {
-    const state = {
-      quizState: updatedQuizState,
-      lessonProgress,
-      exploration: {} // Would be passed from main app
-    };
-
-    const newBadges = checkForNewBadges(state, badges.earned);
-
-    if (newBadges.length > 0) {
-      // Award all newly earned badges
-      const earnedBadges = newBadges.map(b => awardBadge(b.id)).filter(Boolean);
-
-      if (earnedBadges.length > 0) {
-        setBadges(prev => ({
-          ...prev,
-          earned: [...prev.earned, ...earnedBadges]
-        }));
-
-        // Show the first badge notification (if multiple, show them one at a time)
-        earnedBadges.forEach((badge, index) => {
-          setTimeout(() => {
-            setNewBadge(badge);
-            setTimeout(() => setNewBadge(null), 3000);
-          }, index * 3500); // Stagger notifications by 3.5 seconds
-        });
-      }
-    }
+  const next = () => {
+    clearAnswer();
+    setHeldId(null);
   };
 
-  // Try again (only shown for incorrect answers now)
-  const handleTryAgain = () => {
-    // Reset selection and feedback to retry the question
-    setSelectedAnswer(null);
-    setShowFeedback(false);
+  const reset = () => {
+    setQuizState(EMPTY_QUIZ);
+    setBadges(NO_BADGES);
+    setLessonProgress({});
+    setExploration({});
+    setConfirmReset(false);
+    next();
   };
 
-  // Reset all progress
-  const handleReset = () => {
-    setQuizState({
-      totalQuestions: 0,
-      correctAnswers: 0,
-      incorrectAnswers: 0,
-      answeredQuestions: {},
-      streaks: { current: 0, longest: 0 }
-    });
-    setBadges({ earned: [], progress: {} });
-    setCurrentQuestionIndex(0);
-    setSelectedAnswer(null);
-    setShowFeedback(false);
-  };
-
-  const totalPoints = calculateTotalPoints(badges.earned);
-  const tier = getBadgeTier(totalPoints);
-  const accuracy = quizState.totalQuestions > 0
-    ? Math.round((quizState.correctAnswers / quizState.totalQuestions) * 100)
-    : 0;
+  const earned = new Set(badges.earned.map((b) => b.id));
+  const points = calculateTotalPoints(badges.earned);
+  const tier = getBadgeTier(points);
+  const attempts = quizState.correctAnswers + quizState.incorrectAnswers;
+  const accuracy = attempts ? Math.round((quizState.correctAnswers / attempts) * 100) : 0;
 
   return (
-    <Panel
-      side="right"
-      isOpen={isOpen}
-      onToggle={onToggle}
-      title="Challenge"
-      icon="🏆"
-      accentColor="#e67e22"
-      width={420}
-      showToggleButton={showToggleButton}
-    >
-      {/* New Badge Notification */}
-      {newBadge && (
-        <div className="badge-notification">
-          <div className="badge-earned">
-            <span className="badge-icon-large">{newBadge.icon}</span>
-            <div className="badge-earned-info">
-              <div className="badge-earned-title">Badge Earned!</div>
-              <div className="badge-earned-name">{newBadge.name}</div>
-              <div className="badge-earned-points">+{newBadge.points} points</div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Stats Overview */}
+    <Panel side="right" isOpen={isOpen} onClose={onClose} title="Challenge" icon="🏆" accentColor="#e67e22">
       <div className="quiz-stats">
-        <div className="stat-card">
-          <div className="stat-value">{quizState.correctAnswers}</div>
-          <div className="stat-label">Correct</div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-value">{accuracy}%</div>
-          <div className="stat-label">Accuracy</div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-value">{quizState.streaks.longest}</div>
-          <div className="stat-label">Best Streak</div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-value">{totalPoints}</div>
-          <div className="stat-label">Points</div>
-        </div>
+        {[
+          [quizState.correctAnswers, 'Correct'],
+          [`${accuracy}%`, 'Accuracy'],
+          [quizState.streaks.longest, 'Best Streak'],
+          [points, 'Points'],
+        ].map(([value, label]) => (
+          <div className="stat-card" key={label}>
+            <div className="stat-value">{value}</div>
+            <div className="stat-label">{label}</div>
+          </div>
+        ))}
       </div>
 
-      {/* Tier Badge */}
       <div className="tier-badge" style={{ borderColor: tier.color }}>
-        <span className="tier-icon">{tier.icon}</span>
+        <span className="tier-icon" aria-hidden="true">{tier.icon}</span>
         <span className="tier-name">{tier.name}</span>
       </div>
 
       <div className="panel-divider" />
 
-      {/* Toggle between Quiz and Badges */}
       <div className="view-toggle">
-        <button
-          className={`toggle-btn ${!showBadges ? 'active' : ''}`}
-          onClick={() => setShowBadges(false)}
-        >
+        <button className={`toggle-btn ${!showBadges ? 'active' : ''}`} aria-pressed={!showBadges} onClick={() => setShowBadges(false)}>
           Quiz Questions
         </button>
-        <button
-          className={`toggle-btn ${showBadges ? 'active' : ''}`}
-          onClick={() => setShowBadges(true)}
-        >
-          Badges ({badges.earned.length}/{BADGES.length})
+        <button className={`toggle-btn ${showBadges ? 'active' : ''}`} aria-pressed={showBadges} onClick={() => setShowBadges(true)}>
+          Badges ({earned.size}/{BADGES.length})
         </button>
       </div>
 
-      {/* Quiz View */}
-      {!showBadges && (
-        <>
-          {currentQuestion ? (
-            <div className="quiz-container">
-              <div className="question-header">
-                <span className="question-number">
-                  Question {currentQuestionIndex + 1} of {unansweredQuestions.length}
-                </span>
-                {quizState.streaks.current > 0 && (
-                  <span className="current-streak">
-                    🔥 {quizState.streaks.current} streak
-                  </span>
-                )}
-              </div>
+      {!showBadges && (question ? (
+        <div className="quiz-container">
+          <div className="question-header">
+            <span className="question-number">Question {number} of {QUESTIONS.length}</span>
+            {quizState.streaks.current > 0 && (
+              <span className="current-streak">🔥 {quizState.streaks.current} streak</span>
+            )}
+          </div>
 
-              <div className="question-text">{currentQuestion.question}</div>
+          <div className="question-text">{question.question}</div>
 
-              <div className="answer-options">
-                {currentQuestion.options.map((option) => {
-                  const isSelected = selectedAnswer === option.id;
-                  const isCorrect = option.correct;
-                  const showCorrect = showFeedback && isCorrect;
-                  const showIncorrect = showFeedback && isSelected && !isCorrect;
-
-                  return (
-                    <button
-                      key={option.id}
-                      className={`answer-option ${isSelected ? 'selected' : ''} ${
-                        showCorrect ? 'correct' : ''
-                      } ${showIncorrect ? 'incorrect' : ''}`}
-                      onClick={() => handleAnswerSelect(option.id)}
-                      disabled={showFeedback}
-                    >
-                      <span className="option-letter">{option.id}</span>
-                      <span className="option-text">{option.text}</span>
-                      {showCorrect && <span className="option-icon">✓</span>}
-                      {showIncorrect && <span className="option-icon">✗</span>}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {!showFeedback ? (
+          <div className="answer-options">
+            {options[question.id].map((option, i) => {
+              const isSelected = selected === option.id;
+              const mark = isSelected && result;
+              return (
                 <button
-                  className="submit-btn"
-                  onClick={handleSubmit}
-                  disabled={!selectedAnswer}
+                  key={option.id}
+                  className={`answer-option ${isSelected ? 'selected' : ''} ${mark || ''}`}
+                  aria-pressed={isSelected}
+                  onClick={() => setSelected(option.id)}
+                  disabled={result !== null}
                 >
-                  Submit Answer
+                  <span className="option-letter">{'ABCD'[i]}</span>
+                  <span className="option-text">{option.text}</span>
+                  {mark && <span className="option-icon">{mark === 'correct' ? '✓' : '✗'}</span>}
                 </button>
-              ) : (
-                <>
-                  <div className={`feedback ${selectedAnswer === currentQuestion.correctAnswer ? 'correct' : 'incorrect'}`}>
-                    {selectedAnswer === currentQuestion.correctAnswer ? (
-                      <>
-                        <span className="feedback-icon">🎉</span>
-                        <span className="feedback-text">Correct! Moving to next question...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span className="feedback-icon">💭</span>
-                        <span className="feedback-text">Not quite. Try again!</span>
-                      </>
-                    )}
-                  </div>
+              );
+            })}
+          </div>
 
-                  {selectedAnswer !== currentQuestion.correctAnswer && (
-                    <button className="next-btn" onClick={handleTryAgain}>
-                      Try Again
-                    </button>
-                  )}
-                </>
-              )}
-            </div>
-          ) : (
-            <div className="panel-empty">
-              <div className="panel-empty-icon">🎊</div>
-              <p>You've answered all available questions!</p>
-              <p style={{ fontSize: '11px', marginTop: '8px', color: '#a1a1a8' }}>
-                Complete more lessons to unlock new questions.
-              </p>
-            </div>
+          <div role="status">
+            {result === 'correct' && (
+              <>
+                <div className="feedback correct">
+                  <span className="feedback-icon" aria-hidden="true">🎉</span>
+                  <span>Correct!</span>
+                </div>
+                <p className="explanation">{question.explanation}</p>
+              </>
+            )}
+            {result === 'incorrect' && (
+              <div className="feedback incorrect">
+                <span className="feedback-icon" aria-hidden="true">💭</span>
+                <span>Not quite. Try again!</span>
+              </div>
+            )}
+          </div>
+
+          {result === null && (
+            <button className="submit-btn" onClick={submit} disabled={!selected}>Submit Answer</button>
           )}
-        </>
-      )}
+          {result === 'incorrect' && <button className="next-btn" onClick={clearAnswer}>Try Again</button>}
+          {result === 'correct' && (
+            <button className="next-btn" onClick={next}>{unanswered.length ? 'Next Question' : 'Finish'}</button>
+          )}
+        </div>
+      ) : (
+        <div className="panel-empty">
+          <div className="panel-empty-icon" aria-hidden="true">🎊</div>
+          <p>You&apos;ve answered all {QUESTIONS.length} questions!</p>
+          <p>Reset your progress to play again.</p>
+        </div>
+      ))}
 
-      {/* Badges View */}
       {showBadges && (
         <div className="badges-container">
           <div className="badges-grid">
-            {BADGES.map((badge) => {
-              const isEarned = badges.earned.some(b => b.id === badge.id);
-
-              return (
-                <div
-                  key={badge.id}
-                  className={`badge-card ${isEarned ? 'earned' : 'locked'}`}
-                >
-                  <div className="badge-icon">{badge.icon}</div>
-                  <div className="badge-name">{badge.name}</div>
-                  <div className="badge-description">{badge.description}</div>
-                  {isEarned && (
-                    <div className="badge-points">+{badge.points} points</div>
-                  )}
-                </div>
-              );
-            })}
+            {BADGES.map((badge) => (
+              <div key={badge.id} className={`badge-card ${earned.has(badge.id) ? 'earned' : 'locked'}`}>
+                <div className="badge-icon" aria-hidden="true">{badge.icon}</div>
+                <div className="badge-name">{badge.name}</div>
+                <div className="badge-description">{badge.description}</div>
+                <div className="badge-points">{earned.has(badge.id) ? `Earned, +${badge.points} points` : `${badge.points} points`}</div>
+              </div>
+            ))}
           </div>
         </div>
       )}
 
       <div className="panel-divider" />
 
-      {/* Reset Button */}
-      <button className="reset-btn" onClick={handleReset}>
-        Reset All Progress
-      </button>
+      {confirmReset ? (
+        <div className="reset-confirm" role="alertdialog" aria-label="Confirm reset">
+          <p>Erase quiz answers, badges, lesson progress and exploration history? This cannot be undone.</p>
+          <button className="toggle-btn" onClick={() => setConfirmReset(false)}>Cancel</button>
+          <button className="reset-btn" onClick={reset}>Erase everything</button>
+        </div>
+      ) : (
+        <button className="reset-btn" onClick={() => setConfirmReset(true)}>Reset All Progress</button>
+      )}
     </Panel>
   );
 }

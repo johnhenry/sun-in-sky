@@ -52,9 +52,9 @@ export const BADGES = [
     id: 'speed-learner',
     category: BADGE_CATEGORIES.LEARNING,
     name: 'Speed Learner',
-    description: 'Complete a lesson in under 10 minutes',
+    description: 'Complete a lesson after 30 seconds to 10 minutes of reading',
     icon: '⚡',
-    requirement: { type: 'lesson_time', maxSeconds: 600 },
+    requirement: { type: 'lesson_time', minSeconds: 30, maxSeconds: 600 },
     points: 15
   },
   {
@@ -108,18 +108,18 @@ export const BADGES = [
     id: 'quiz-master',
     category: BADGE_CATEGORIES.QUIZ,
     name: 'Quiz Master',
-    description: 'Answer 50 questions correctly',
+    description: 'Answer 20 questions correctly',
     icon: '🏆',
-    requirement: { type: 'correct_answers', count: 50 },
+    requirement: { type: 'correct_answers', count: 20 },
     points: 75
   },
   {
     id: 'quiz-legend',
     category: BADGE_CATEGORIES.QUIZ,
     name: 'Quiz Legend',
-    description: 'Answer 100 questions correctly',
+    description: 'Answer all 30 questions correctly',
     icon: '🌟',
-    requirement: { type: 'correct_answers', count: 100 },
+    requirement: { type: 'correct_answers', count: 30 },
     points: 150
   },
   {
@@ -128,7 +128,7 @@ export const BADGES = [
     name: 'Perfectionist',
     description: 'Answer 20 questions with zero wrong answers',
     icon: '💎',
-    requirement: { type: 'perfect_run', count: 20 },
+    requirement: { type: 'no_mistakes', count: 20 },
     points: 100
   },
 
@@ -191,9 +191,9 @@ export const BADGES = [
     id: 'planet-comparison',
     category: BADGE_CATEGORIES.EXPLORATION,
     name: 'Planetary Scientist',
-    description: 'Compare Earth to other planets using axial tilt',
+    description: 'Try three different planets',
     icon: '🪐',
-    requirement: { type: 'planet_tilts', count: 3 },
+    requirement: { type: 'planets', count: 3 },
     points: 30
   },
 
@@ -202,18 +202,18 @@ export const BADGES = [
     id: 'solar-expert',
     category: BADGE_CATEGORIES.EXPERT,
     name: 'Solar Expert',
-    description: 'Complete all lessons and answer 100 questions correctly',
+    description: 'Complete all lessons and answer all 30 questions correctly',
     icon: '☀️',
-    requirement: { type: 'expert_combo', lessons: 'all', correctAnswers: 100 },
+    requirement: { type: 'expert_combo', correctAnswers: 30 },
     points: 200
   },
   {
     id: 'astronomy-ace',
     category: BADGE_CATEGORIES.EXPERT,
     name: 'Astronomy Ace',
-    description: 'Achieve 90% or higher accuracy on 50 questions',
+    description: 'Get all 30 questions with 90% or higher accuracy',
     icon: '🔭',
-    requirement: { type: 'high_accuracy', accuracy: 0.9, minQuestions: 50 },
+    requirement: { type: 'high_accuracy', accuracy: 0.9, minCorrect: 30 },
     points: 150
   },
   {
@@ -226,27 +226,6 @@ export const BADGES = [
     points: 100
   }
 ];
-
-/**
- * Get badge by ID
- */
-export function getBadgeById(badgeId) {
-  return BADGES.find(badge => badge.id === badgeId);
-}
-
-/**
- * Get badges by category
- */
-export function getBadgesByCategory(category) {
-  return BADGES.filter(badge => badge.category === category);
-}
-
-/**
- * Calculate total possible points
- */
-export function getTotalPossiblePoints() {
-  return BADGES.reduce((total, badge) => total + badge.points, 0);
-}
 
 /**
  * Get badge tier based on points
