@@ -1,25 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter, Routes, Route } from 'react-router-dom';
-import App from './App.jsx';
-import HomePage from './components/HomePage.jsx';
-import { APPS } from './config/apps.js';
+import App from './apps/sun-in-sky/SunInSkyApp.jsx';
+import './index.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<App />}>
-          <Route index element={<HomePage />} />
-          {APPS.map((app) => (
-            <Route
-              key={app.id}
-              path={app.path}
-              element={<app.component />}
-            />
-          ))}
-        </Route>
-      </Routes>
-    </HashRouter>
+    <App />
   </StrictMode>
 );

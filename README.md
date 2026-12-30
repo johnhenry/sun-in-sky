@@ -75,25 +75,9 @@ npm run preview
 
 ## Deployment
 
-Deploy your own instance for classroom use:
+Live at https://sun-in-sky.johnhenry.me. Publish a committed build with `./deploy.sh`.
 
-### GitHub Pages
-```bash
-npm run deploy:github
-```
-
-### Netlify
-```bash
-npm run deploy:netlify
-# Then drag the dist/ folder to Netlify
-```
-
-### Vercel
-```bash
-npm run deploy:vercel
-```
-
-See [Deployment Guide](docs/deployment.md) for detailed step-by-step instructions.
+The Stellar Mass Explorer and Turing Machine apps that used to share this repository now live in their own repositories (`stellar-mass`, `turing-machine`).
 
 ## Requirements
 
