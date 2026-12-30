@@ -1,10 +1,19 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import SunInSkyApp from '../src/apps/sun-in-sky/SunInSkyApp.jsx';
 import { LESSONS, parseAction } from '../src/shared/components/LearnPanel/lessons.js';
 import { initializeStorage } from '../src/shared/utils/localStorage.js';
 import { PLANETS } from '../src/apps/sun-in-sky/planets.js';
+
+// The app loads its panels on demand. Transform them up front so that a slow
+// machine does not run into the one second findBy timeout.
+beforeAll(async () => {
+  await Promise.all([
+    import('../src/shared/components/LearnPanel/LearnPanel.jsx'),
+    import('../src/shared/components/ChallengePanel/ChallengePanel.jsx'),
+  ]);
+}, 60000);
 
 beforeEach(() => {
   localStorage.clear();
