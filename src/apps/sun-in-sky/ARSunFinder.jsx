@@ -147,7 +147,7 @@ export default function ARSunFinder({ permission, fallbackLatitude, onClose }) {
         {denied && <p>Motion sensor access was refused. Allow it in your browser settings, then try again.</p>}
         {!denied && !orientation && <p>Waiting for motion sensors… If nothing happens, this device may not have them.</p>}
         {orientation && !orientation.compass && <p>No compass reading yet, so the direction may be wrong. Hold the phone flat for a moment.</p>}
-        {cameraError && <p>Camera unavailable. The arrow still works.</p>}
+        {cameraError && <p>Camera unavailable{target ? ', but the arrow still works' : ''}.</p>}
         {place?.approximate && <p>Location unavailable: using latitude {fallbackLatitude}° and your time zone.</p>}
         {sun && sun.altitude < 0 && <p>The sun is below the horizon right now.</p>}
       </div>
@@ -155,7 +155,7 @@ export default function ARSunFinder({ permission, fallbackLatitude, onClose }) {
       <div className="ar-info">
         {sun ? (
           <>
-            <strong>{aligned ? 'Aligned with the sun' : 'Turn toward the arrow'}</strong>
+            <strong>{!target ? 'The sun is now at' : aligned ? 'Aligned with the sun' : 'Turn toward the arrow'}</strong>
             <span>{sun.azimuth.toFixed(0)}° {cardinal(sun.azimuth)} · {sun.altitude.toFixed(0)}° elevation</span>
           </>
         ) : <span>Finding your location…</span>}

@@ -36,7 +36,7 @@ export default function PlanetControls({ world, onChange }) {
         <label className="parameter">
           <span>Axial Tilt: <span className="value blue">{tilt.toFixed(1)}°</span></span>
           <input type="range" min={0} max={180} step={0.1} value={tilt} onChange={(e) => onChange({ tilt: Number(e.target.value) })}
-            aria-label="Axial tilt slider" aria-valuetext={`${tilt.toFixed(1)} degrees`} title="Above 90° the planet spins backwards." />
+            aria-label="Axial tilt slider" aria-valuetext={`${tilt.toFixed(1)} degrees`} title="Above 90° the planet spins backwards." style={{ accentColor: '#6ab0f3' }} />
         </label>
         <LogSlider label="Day Length" value={dayLength} min={1} max={6000} snap={24} unit="h" color="#4ade80"
           title="Hours from noon to noon. Earth is 24." onChange={(v) => onChange({ dayLength: v })} />

@@ -363,3 +363,9 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (pointer: coarse) {
+  .keyboard-hint {
+    display: none;
+  }
+}

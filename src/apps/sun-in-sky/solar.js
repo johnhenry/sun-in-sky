@@ -206,7 +206,7 @@ const DIRECTIONS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW'
 export const cardinal = (azimuth) => DIRECTIONS[Math.round(wrap360(azimuth) / 22.5) % 16];
 
 export function skyPhase(altitude) {
-  if (altitude >= 0) return 'Daylight';
+  if (altitude >= 0) return 'Day';
   if (altitude >= -6) return 'Civil twilight';
   if (altitude >= -12) return 'Nautical twilight';
   if (altitude >= -18) return 'Astronomical twilight';

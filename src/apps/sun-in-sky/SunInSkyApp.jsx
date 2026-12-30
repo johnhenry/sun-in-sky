@@ -185,7 +185,7 @@ export default function SunInSkyApp() {
       <div className="graph-header">
         <div>
           <h2>Solar Altitude Throughout {viewMode === 'day' ? 'Day' : 'Year'}</h2>
-          <p>Arrow keys step time and latitude (Shift for more), Space plays, D switches view</p>
+          <p className="keyboard-hint">Arrow keys step time and latitude (Shift for more), Space plays, D switches view</p>
         </div>
         <div className="graph-options">
           <Segmented label="Y-axis mode" accent="#6ab0f3" value={yAxisMode} onChange={setYAxisMode}
@@ -215,16 +215,19 @@ export default function SunInSkyApp() {
       </Compass>
 
       <div className="presets">
-        <div className="chip-row" role="group" aria-label="Date presets">
-          {calendar && (
-            <button className="chip yellow" aria-pressed={dayIndex === 0} onClick={() => setMinute((m) => m % minutesPerDay)}>Jan 1</button>
-          )}
-          {SEASONS.map((season, i) => (
-            <button key={season.id} className="chip yellow" aria-pressed={nearSeason(i)} onClick={() => setSeason(i)}>
-              {world.orbit === 'earth' ? season.name : season.other}
-            </button>
-          ))}
-        </div>
+        {/* A year of only a day or two (Mercury, Venus) has no dates to jump between. */}
+        {world.yearLength >= 4 && (
+          <div className="chip-row" role="group" aria-label="Date presets">
+            {calendar && (
+              <button className="chip yellow" aria-pressed={dayIndex === 0} onClick={() => setMinute((m) => m % minutesPerDay)}>Jan 1</button>
+            )}
+            {SEASONS.map((season, i) => (
+              <button key={season.id} className="chip yellow" aria-pressed={nearSeason(i)} onClick={() => setSeason(i)}>
+                {world.orbit === 'earth' ? season.name : season.other}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="chip-row" role="group" aria-label="Time presets">
           {TIMES.map((t) => (
             <button key={t.id} className="chip purple" aria-pressed={Math.abs(sun.hourOfDay / world.dayLength - t.fraction) < 0.01}
