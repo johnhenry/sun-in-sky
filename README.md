@@ -1,88 +1,57 @@
-# Sun in Sky - Solar Altitude Visualization
+# Sun in Sky
 
-An interactive visualization of solar altitude throughout the day and year, built with React and Vite.
+See how latitude, date and axial tilt set the path of the sun. Live at https://sun-in-sky.johnhenry.me.
 
 ## Features
 
-- **Dual View Modes**: Switch between 24-hour daily view and 365-day yearly view
-- **Interactive Controls**: Adjust latitude, axial tilt, date, and time of day
-- **Astronomical Accuracy**: Calculates sun position based on real astronomical formulas
-- **Educational**: Visualize concepts like midnight sun, polar night, equinoxes, and solstices
-- **Planetary Presets**: Compare Earth, Mars, and Uranus axial tilts
-- **Responsive Design**: Adapts to different screen sizes
+- **Day view**: the sun's altitude through a day, with twilight bands, exact sunrise, sunset and day length, and the compass direction of the sun
+- **Year view**: the noon and midnight altitude for every day of the year
+- **3D view**: the planet, its tilted axis and your location, with either the sun or the planet held still
+- **Planets**: all eight, including backwards-spinning Venus and Uranus and Mercury's two-year day
+- **Learn**: twelve short lessons whose buttons set up the app
+- **Challenge**: a 30-question quiz and 23 badges
+- **AR Sun Finder** (phones, experimental): points at the real sun over the camera view
 
-## Tech Stack
+Keyboard: Left and Right step time, Up and Down change latitude (hold Shift for bigger steps), Space plays, D switches view, Y changes the altitude scale, Esc closes a panel.
 
-- **React** 19.2.1
-- **Vite** 7.2.6
-- **@vitejs/plugin-react** 5.1.1
+## Accuracy
 
-## Getting Started
+Earth's sun position uses the Astronomical Almanac low-precision formulae (about 0.01°), including the elliptical orbit and equation of time. Not modelled: atmospheric refraction, the width of the solar disk and local horizons. Other planets are drawn with circular orbits.
 
-### Install Dependencies
+The AR Sun Finder also depends on your phone's compass, which reads magnetic north and can be off by several degrees or more. The camera's field of view is assumed, so the on-screen marker is approximate.
+
+## Development
+
+Needs Node.js 20.19+ or 22.12+.
 
 ```bash
 npm install
+npm run dev      # http://localhost:5173
+npm test
+npm run lint
+npm run build    # into dist/
 ```
 
-### Development Server
+| Path | Contents |
+|---|---|
+| `src/apps/sun-in-sky/solar.js` | Solar maths |
+| `src/apps/sun-in-sky/components/` | Graph and controls |
+| `src/apps/sun-in-sky/data/lessons/` | Student lessons (Markdown) and quiz (JSON) |
+| `src/shared/` | Panels, badges and storage |
+| `test/` | Vitest tests |
 
-```bash
-npm run dev
+To add a button to a lesson, link to `app:` with any of `planet`, `latitude`, `tilt`, `date` (`mar`, `jun`, `sep`, `dec`), `time` (`midnight`, `morning`, `noon`, `evening`), `view`, `frame`, `clock=mean` and `play=1`:
+
+```markdown
+[Go to the Arctic Circle](app:latitude=66.6&date=jun&time=midnight)
 ```
 
-Opens development server at `http://localhost:5173`
+Publish a committed build with `./deploy.sh` (see [docs/deployment.md](docs/deployment.md)).
 
-### Production Build
+## For teachers
 
-```bash
-npm run build
-```
+Guides, activities and full lesson plans are in [docs/](docs/README.md).
 
-Creates optimized production build in `dist/` directory
+## Credits
 
-### Preview Production Build
-
-```bash
-npm run preview
-```
-
-## How to Use
-
-1. **View Mode**: Toggle between "24 Hours" (daily) and "365 Days" (yearly) views
-2. **Time Controls**: Use the play button or drag the timeline to animate sun movement
-3. **Latitude**: Adjust to see how sun altitude changes at different latitudes
-4. **Axial Tilt**: Experiment with different planetary tilts (0° to 90°)
-5. **Quick Presets**: Click preset buttons for equinoxes, solstices, and key times of day
-
-## Educational Notes
-
-- **Horizon Line**: Orange dashed line at 0° - separates day from night
-- **Equinox Reference**: Gray dashed line shows sun path during equinoxes
-- **Seasonal Markers**: Year view shows spring, summer, fall, and winter markers
-- **Arctic Circle**: Marked on latitude slider - regions that experience midnight sun/polar night
-
-## For Teachers
-
-**New to this tool?** Check out the comprehensive teacher resources in the [docs/](docs/) folder:
-
-- **[Quick Reference](docs/quick-reference.md)** - One-page cheat sheet for classroom use
-- **[Teacher Guide](docs/teacher-guide.md)** - Complete teaching strategies and tips
-- **[Classroom Activities](docs/classroom-activities.md)** - 15 ready-to-use activities with answer keys
-- **[Deployment Guide](docs/deployment.md)** - Deploy to GitHub Pages, Netlify, or Vercel
-
-**Quick start for teachers:** Read the [docs/README.md](docs/README.md) for a guided introduction!
-
-## Deployment
-
-Live at https://sun-in-sky.johnhenry.me. Publish a committed build with `./deploy.sh`.
-
-The Stellar Mass Explorer and Turing Machine apps that used to share this repository now live in their own repositories (`stellar-mass`, `turing-machine`).
-
-## Requirements
-
-- Node.js 20.19+ or 22.12+
-
-## License
-
-Created from a Claude artifact conversation. MIT License.
+Coastlines in the 3D view are from [Natural Earth](https://www.naturalearthdata.com/) (public domain). MIT licence, see [LICENSE](LICENSE).

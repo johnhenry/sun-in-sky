@@ -9,8 +9,8 @@
 ### View Modes (Top Right)
 | Button | What It Shows | Best For |
 |--------|---------------|----------|
-| **24 Hours** | Sun's path during one day | Daily patterns, sunrise/sunset |
-| **365 Days** | Sun's altitude throughout year | Seasonal changes, annual cycles |
+| **Day** | Sun's path during one day | Daily patterns, sunrise/sunset |
+| **Year** | Noon and midnight altitude through the year | Seasonal changes, annual cycles |
 
 ### Y-Axis Modes (Top Right)
 | Mode | Range | Use When |
@@ -33,18 +33,18 @@
   - ±90° Poles
 
 ### Axial Tilt Slider
-- **Range:** 0° to 90°
+- **Range:** 0° to 180° (above 90° the planet spins backwards)
 - **Planet Presets:**
   - 0° = No tilt (no seasons!)
   - 23.4° = Earth
   - 25.2° = Mars
-  - 82.2° = Uranus
+  - 97.8° = Uranus
 
 ### Date/Time Controls
-- **Timeline slider:** Drag to change date and time
+- **Time and Date sliders:** Set the time of day and the day of the year
 - **Play button:** Animate (▶) or pause (⏸)
 - **Date presets:** Jan 1, Mar Equinox, Jun Solstice, Sep Equinox, Dec Solstice
-- **Time presets:** Midnight, Dawn, Noon, Dusk
+- **Time presets:** Midnight, Morning, Noon, Evening
 
 ---
 
@@ -54,7 +54,7 @@
 | Color/Line | Meaning |
 |------------|---------|
 | 🟡 Yellow/orange gradient | Sun's path |
-| 🟣 Purple dot | Current position |
+| ☀️ Sun symbol | Current position |
 | 🟠 Orange dashed line | Horizon (0°) |
 | ⚫ Gray dashed line | Equinox reference (daily view) |
 | 🌑 Dark overlay | Nighttime (below horizon) |
@@ -62,10 +62,10 @@
 | 🔴 Red/pink circle | Sunset point |
 
 ### Seasonal Markers (Year View)
-- 🟢 Green = Spring equinox
-- 🟡 Yellow = Summer solstice
-- 🟠 Orange = Fall equinox
-- 🔵 Blue = Winter solstice
+- 🟢 Green = March equinox
+- 🟡 Yellow = June solstice
+- 🟠 Orange = September equinox
+- 🔵 Blue = December solstice
 
 ---
 
@@ -74,8 +74,8 @@
 | Stat | What It Means | Range |
 |------|---------------|-------|
 | **Altitude** | Sun's angle above horizon | -90° to +90° |
-| **Declination** | Sun's position relative to equator | -23.45° to +23.45° |
-| **Daylight** | Hours of sunlight (24h view only) | 0 to 24 hours |
+| **Declination** | Sun's position relative to equator | -23.4° to +23.4° |
+| **Daylight** | Hours of sunlight (Day view only) | 0 to 24 hours |
 | **↑ Time** | Sunrise time | When sun crosses horizon |
 | **↓ Time** | Sunset time | When sun crosses horizon |
 
@@ -91,7 +91,7 @@
 ```
 Latitude: 45°
 Axial Tilt: 23.4° (Earth)
-View: 24 Hours
+View: Day
 
 Compare:
 • Jun Solstice: High sun (~70°), 15-16h daylight
@@ -102,7 +102,7 @@ Compare:
 ```
 Latitude: 0°
 Axial Tilt: 23.4° (Earth)
-View: 365 Days
+View: Year
 
 Observe:
 • Nearly flat line
@@ -114,7 +114,7 @@ Observe:
 ```
 Latitude: 70°
 Date: Jun Solstice
-View: 24 Hours
+View: Day
 
 Result:
 • Sun never sets
@@ -126,7 +126,7 @@ Result:
 ```
 Latitude: 70°
 Date: Dec Solstice
-View: 24 Hours
+View: Day
 
 Result:
 • Sun never rises
@@ -138,7 +138,7 @@ Result:
 ```
 Latitude: Any
 Axial Tilt: 0°
-View: 365 Days
+View: Year
 
 Result:
 • Flat line (no variation)
@@ -149,8 +149,8 @@ Result:
 ### Scenario 6: Extreme Tilt Planet
 ```
 Latitude: 45°
-Axial Tilt: 82.2° (Uranus)
-View: 365 Days
+Axial Tilt: 97.8° (Uranus)
+View: Year
 
 Result:
 • Huge seasonal swings
@@ -162,7 +162,7 @@ Result:
 ```
 Settings A: Latitude 45°, Jun Solstice
 Settings B: Latitude -45°, Jun Solstice
-View: 24 Hours
+View: Day
 
 Observe:
 • Same date, opposite seasons
@@ -173,7 +173,7 @@ Observe:
 ```
 Latitude: 45°
 Date: Mar or Sep Equinox
-View: 24 Hours
+View: Day
 
 Result:
 • ~12h daylight
@@ -186,7 +186,7 @@ Result:
 ## Quick Teaching Tips
 
 ### Starting a Demo
-1. ✅ Start with 24 Hours view
+1. ✅ Start with Day view
 2. ✅ Use your local latitude
 3. ✅ Begin with Jun Solstice
 4. ✅ Click play to animate
@@ -212,18 +212,18 @@ Result:
 ### Important Latitudes
 ```
 Tropic of Cancer/Capricorn = ±(Axial Tilt)
-  Earth: ±23.45°
+  Earth: ±23.4°
 
 Arctic/Antarctic Circle = ±(90° - Axial Tilt)
-  Earth: ±66.55°
+  Earth: ±66.6°
 ```
 
 ### Key Dates (Northern Hemisphere)
 ```
 Mar 20-21: Spring Equinox (declination = 0°)
-Jun 20-21: Summer Solstice (declination = +23.45°)
+Jun 20-21: Summer Solstice (declination = +23.4°)
 Sep 22-23: Fall Equinox (declination = 0°)
-Dec 21-22: Winter Solstice (declination = -23.45°)
+Dec 21-22: Winter Solstice (declination = -23.4°)
 ```
 
 ### Altitude Values
@@ -243,7 +243,7 @@ Negative = Below horizon (nighttime)
 | Graph looks wrong | Reset zoom (Ctrl+0 or Cmd+0) |
 | Slow performance | Close other browser tabs |
 | Can't see full graph | Switch to Auto y-axis mode |
-| Confused by display | Switch to 24 Hours view, use presets |
+| Confused by display | Switch to Day view, use presets |
 
 ---
 
@@ -299,7 +299,7 @@ Negative = Below horizon (nighttime)
 - Document patterns
 
 ### Day 3: Seasonal Patterns (30 min)
-- Use 365-day view
+- Use Year view
 - Investigate how seasons emerge
 - Connect to Earth's tilt
 

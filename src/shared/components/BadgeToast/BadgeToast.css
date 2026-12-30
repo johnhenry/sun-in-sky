@@ -1,0 +1,63 @@
+/* Badge Notification */
+.badge-notification {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.badge-earned {
+  animation: slideInRight 300ms, fadeOut 300ms 2.7s forwards;
+  background: linear-gradient(135deg, #e67e22 0%, #f4d03f 100%);
+  padding: 16px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: white;
+}
+
+.badge-icon-large {
+  font-size: 40px;
+}
+
+.badge-earned-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.badge-earned-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.badge-earned-points {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+

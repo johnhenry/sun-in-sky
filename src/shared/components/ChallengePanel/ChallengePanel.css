@@ -1,47 +1,5 @@
 /* Challenge Panel Styles */
 
-/* Badge Notification */
-.badge-notification {
-  position: fixed;
-  top: 80px;
-  right: 20px;
-  z-index: 9999;
-  animation: slideInRight 300ms, fadeOut 300ms 2.7s;
-}
-
-.badge-earned {
-  background: linear-gradient(135deg, #e67e22 0%, #f4d03f 100%);
-  padding: 16px 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  color: white;
-}
-
-.badge-icon-large {
-  font-size: 40px;
-}
-
-.badge-earned-title {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  opacity: 0.9;
-}
-
-.badge-earned-name {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.badge-earned-points {
-  font-size: 13px;
-  opacity: 0.9;
-  margin-top: 2px;
-}
-
 /* Stats Overview */
 .quiz-stats {
   display: grid;
@@ -66,7 +24,7 @@
 }
 
 .stat-label {
-  font-size: 10px;
+  font-size: 12px;
   color: #a1a1a8;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -103,6 +61,7 @@
 }
 
 .toggle-btn {
+  min-height: 44px;
   flex: 1;
   padding: 10px 16px;
   background: #1a1a1c;
@@ -139,7 +98,7 @@
 }
 
 .question-number {
-  font-size: 11px;
+  font-size: 12px;
   color: #a1a1a8;
   font-weight: 600;
   text-transform: uppercase;
@@ -256,6 +215,7 @@
 /* Action Buttons */
 .submit-btn,
 .next-btn {
+  min-height: 44px;
   width: 100%;
   padding: 14px 20px;
   background: #e67e22;
@@ -361,27 +321,28 @@
 }
 
 .badge-description {
-  font-size: 11px;
+  font-size: 12px;
   color: #a1a1a8;
   line-height: 1.3;
   margin-bottom: 8px;
 }
 
 .badge-points {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #e67e22;
 }
 
 /* Reset Button */
 .reset-btn {
+  min-height: 44px;
   width: 100%;
   padding: 10px 16px;
   background: transparent;
   border: 1px solid #e25f73;
   border-radius: 6px;
   color: #e25f73;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: all 150ms;
@@ -390,27 +351,6 @@
 .reset-btn:hover {
   background: #e25f73;
   color: white;
-}
-
-/* Animations */
-@keyframes slideInRight {
-  from {
-    transform: translateX(400px);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes fadeOut {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
 }
 
 /* Responsive */
@@ -430,4 +370,28 @@
   .option-text {
     font-size: 12px;
   }
+}
+
+.explanation {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e9e9ea;
+}
+
+.reset-confirm {
+  display: flex;
+  gap: 8px;
+}
+
+.reset-confirm p {
+  flex-basis: 100%;
+}
+
+.reset-confirm {
+  flex-wrap: wrap;
+}
+
+.reset-confirm button {
+  flex: 1;
 }
