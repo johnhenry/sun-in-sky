@@ -27,8 +27,9 @@ export function usePlayback({ isPlaying, setIsPlaying, viewMode, days, setMinute
         const perDay = world.dayLength * 60;
         if (viewMode === 'day') return minute + perDay / (reduced ? 24 : 96);
         if (reduced) return minute + perDay * Math.max(1, Math.round(days / 12));
-        // Whole days keep the time of day fixed; very short years move smoothly.
-        return minute + perDay * (days >= 30 ? Math.max(1, Math.round(days / 365)) : days / 365);
+        // Two hours a tick on Earth, sweeping the sun up and down through the year.
+        // Longer years run faster, so that any year takes about as long as Earth's.
+        return minute + Math.max(120, (days * perDay) / (365 * 12));
       });
     }, reduced ? 1000 : 50);
     return () => clearInterval(timer);

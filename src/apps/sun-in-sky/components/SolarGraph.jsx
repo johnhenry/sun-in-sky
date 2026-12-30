@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  altAz, altitudeRange, formatDay, formatHour, seasonFractions, solarCoordinates,
+  altAz, formatDay, formatHour, seasonFractions,
   sunAt, timelineDays, usesCalendar, wrap180, yearEnvelope,
 } from '../solar.js';
 
@@ -9,6 +9,10 @@ const PAD = { top: 20, right: 12, bottom: 48, left: 52 };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTH_STARTS = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
 const SEASON_COLORS = ['#4ade80', '#f4d03f', '#fb923c', '#60a5fa'];
+/** Points drawn per local day in the year view. */
+const SAMPLES_PER_DAY = 16;
+/** Past this many days the daily swings merge on screen, so the year is filled in as a band. */
+const MAX_TRACED_DAYS = 2500;
 
 function useWidth() {
   const ref = useRef(null);
@@ -31,8 +35,8 @@ function domain(values, mode) {
   let min = Math.floor((low - pad) / 10) * 10;
   let max = Math.ceil((high + pad) / 10) * 10;
   if (low < 0 && high > 0) {
-    min = Math.min(min, -20);
-    max = Math.max(max, 20);
+    min = Math.min(min, -15);
+    max = Math.max(max, 15);
   }
   return [Math.max(min, -90), Math.min(max, 90)];
 }
@@ -63,6 +67,18 @@ export default function SolarGraph({ world, viewMode, yAxisMode, minute, sun, da
     [isDay, latitude, tilt, orbit, yearLength],
   );
 
+  // The year view traces the sun hour by hour through every day.
+  const yearCurve = useMemo(() => {
+    if (isDay || days > MAX_TRACED_DAYS) return null;
+    const w = { latitude, tilt, dayLength, yearLength, orbit, meanTime };
+    const samples = Math.max(720, days * SAMPLES_PER_DAY);
+    const total = days * dayLength * 60;
+    return Array.from({ length: samples + 1 }, (_, i) => {
+      const position = i / samples;
+      return { position, altitude: sunAt(Math.min(position, 0.999999) * total, w).altitude };
+    });
+  }, [isDay, latitude, tilt, dayLength, yearLength, orbit, meanTime, days]);
+
   const seasons = useMemo(() => seasonFractions(orbit), [orbit]);
 
   const values = isDay ? curve.map((p) => p.altitude) : envelope.flatMap((p) => [p.max, p.min]);
@@ -75,9 +91,17 @@ export default function SolarGraph({ world, viewMode, yAxisMode, minute, sun, da
   const toY = (altitude) => PAD.top + ((yMax - altitude) / (yMax - yMin)) * graphHeight;
   const clampY = (altitude) => Math.min(bottom, Math.max(PAD.top, toY(altitude)));
 
-  const step = yMax - yMin <= 50 ? 10 : yMax - yMin <= 100 ? 15 : yMax - yMin <= 150 ? 30 : 45;
+  const step = yMax - yMin <= 50 ? 10 : yMax - yMin <= 100 ? 15 : yMax - yMin <= 150 ? 20 : 30;
   const gridLines = [];
   for (let a = Math.ceil(yMin / step) * step; a <= yMax; a += step) gridLines.push(a);
+
+  // Thousands of points: rebuild the path only when its shape changes, not on every tick of playback.
+  const yearPath = useMemo(() => {
+    if (!yearCurve) return null;
+    const x = (position) => PAD.left + position * graphWidth;
+    const y = (altitude) => PAD.top + ((yMax - altitude) / (yMax - yMin)) * graphHeight;
+    return path(yearCurve.map((p) => [x(p.position), y(p.altitude)]));
+  }, [yearCurve, graphWidth, graphHeight, yMin, yMax]);
 
   const currentX = toX(isDay ? sun.hourOfDay / dayLength : minute / (days * minutesPerDay));
   const currentY = toY(sun.altitude);
@@ -121,10 +145,12 @@ export default function SolarGraph({ world, viewMode, yAxisMode, minute, sun, da
       const altitude = sunAt((dayIndex * dayLength + hour) * 60, world).altitude;
       return { altitude, lines: [`${altitude.toFixed(1)}°`, formatHour(hover * dayLength), altitude >= 0 ? 'Above horizon' : 'Below horizon'] };
     }
-    const d = Math.min(days - 1, Math.floor(hover * days));
-    const { declination } = solarCoordinates((d + 0.5) / yearLength, { tilt, orbit });
-    const range = altitudeRange(latitude, declination);
-    return { altitude: range.max, lines: [formatDay(d + 1, yearLength), `Noon ${range.max.toFixed(1)}°`, `Midnight ${range.min.toFixed(1)}°`] };
+    const at = Math.min(hover, 0.999999) * days * minutesPerDay;
+    const { altitude } = sunAt(at, world);
+    return {
+      altitude,
+      lines: [`${altitude.toFixed(1)}°`, formatHour((at % minutesPerDay) / 60), formatDay(Math.floor(at / minutesPerDay) + 1, yearLength)],
+    };
   })();
 
   const point = (e) => {
@@ -220,15 +246,15 @@ export default function SolarGraph({ world, viewMode, yAxisMode, minute, sun, da
                 <circle key={color} cx={toX(hour / dayLength)} cy={toY(0)} r="4" fill={color} />
               ))}
             </>
+          ) : yearPath ? (
+            <path d={yearPath} fill="none" stroke="url(#sunGradient)" strokeWidth="1.2" strokeLinecap="round" />
           ) : (
-            <>
-              <path
-                d={`${path(envelope.map((p) => [toX(p.position), toY(p.max)]))} ${path(envelope.map((p) => [toX(p.position), toY(p.min)]).reverse()).replace('M', 'L')} Z`}
-                fill="rgba(244, 208, 63, 0.12)"
-              />
-              <path d={path(envelope.map((p) => [toX(p.position), toY(p.max)]))} fill="none" stroke="#f4d03f" strokeWidth="2" />
-              <path d={path(envelope.map((p) => [toX(p.position), toY(p.min)]))} fill="none" stroke="#6ab0f3" strokeWidth="1.5" />
-            </>
+            <path
+              d={`${path(envelope.map((p) => [toX(p.position), toY(p.max)]))} ${path(envelope.map((p) => [toX(p.position), toY(p.min)]).reverse()).replace('M', 'L')} Z`}
+              fill="url(#sunGradient)"
+              stroke="url(#sunGradient)"
+              fillOpacity="0.55"
+            />
           )}
           <circle cx={currentX} cy={currentY} r="12" fill="url(#sunDiskGradient)" opacity="0.4" />
           <circle cx={currentX} cy={currentY} r="8" fill="url(#sunDiskGradient)" stroke="#FDB813" />
@@ -257,12 +283,6 @@ export default function SolarGraph({ world, viewMode, yAxisMode, minute, sun, da
           {isDay ? (meanTime ? 'Local Mean (Clock) Time' : 'Local Solar Time') : usesCalendar(yearLength) ? 'Month' : 'Local day'}
         </text>
       </svg>
-      {!isDay && (
-        <p className="legend">
-          <span style={{ color: '#f4d03f' }}>— noon (highest)</span>
-          <span style={{ color: '#6ab0f3' }}>— midnight (lowest)</span>
-        </p>
-      )}
     </div>
   );
 }
