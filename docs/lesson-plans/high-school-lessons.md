@@ -42,7 +42,7 @@ The solar altitude equation is the fundamental relationship in positional astron
 Where:
 - **h** = altitude angle (0° = horizon, 90° = zenith, negative = below horizon)
 - **φ** = observer's latitude (-90° to +90°, positive north)
-- **δ** = solar declination (-23.45° to +23.45° for Earth)
+- **δ** = solar declination (-23.4° to +23.4° for Earth)
 - **H** = hour angle = 15° × (hour - 12) in degrees
 
 #### Supporting Equations
@@ -51,7 +51,7 @@ Where:
 ```
 δ = ε × sin(2π/365 × (D - 81))
 ```
-- ε = axial tilt (23.45° for Earth)
+- ε = axial tilt (23.4° for Earth)
 - D = day of year (1-365)
 - 81 = offset to vernal equinox (March 21)
 
@@ -180,8 +180,8 @@ def solar_altitude(latitude_deg, declination_deg, hour):
     altitude_deg = math.degrees(math.asin(sin_altitude))
     return altitude_deg
 
-# Test case: 45°N, June solstice (δ = 23.45°), noon
-print(solar_altitude(45, 23.45, 12))  # Should give ~68.45°
+# Test case: 45°N, June solstice (δ = 23.4°), noon
+print(solar_altitude(45, 23.4, 12))  # Should give ~68.45°
 ```
 
 **Verification with Sun in Sky:**
@@ -221,8 +221,8 @@ print(solar_altitude(45, 23.45, 12))  # Should give ~68.45°
 5. **Daylight Duration (15 pts):**
    Derive the formula for daylight hours: 2/15 × arccos(-tan(φ)tan(δ))
    Use it to calculate daylight hours for:
-   - 40°N on June 21 (δ = 23.45°)
-   - 60°N on December 21 (δ = -23.45°)
+   - 40°N on June 21 (δ = 23.4°)
+   - 60°N on December 21 (δ = -23.4°)
    - Compare with Sun in Sky app values
 
 6. **Sunrise Time Problem (15 pts):**
@@ -268,7 +268,7 @@ Investigate why solar time differs from clock time:
 **4. Comparative Planetology**
 Calculate and compare:
 - Solar altitude patterns on Mars (tilt = 25.2°)
-- Solar altitude patterns on Uranus (tilt = 82.2°)
+- Solar altitude patterns on Uranus (tilt = 97.8°)
 - Design a presentation showing how extreme tilt affects habitability
 
 #### Programming Challenge
@@ -422,7 +422,7 @@ The yearly average energy depends on:
 - Winter: low altitude, short days
 - Moderate annual insolation
 
-**Polar regions (φ > 66.55°):**
+**Polar regions (φ > 66.6°):**
 - Extreme seasonal variation
 - Summer: 24-hour daylight (but low angles)
 - Winter: 24-hour darkness
@@ -470,12 +470,12 @@ Students create a data table using Sun in Sky app:
 |----------|------|------------------------|--------|---------------------|
 | 0° | Jun 21 | | | |
 | 0° | Dec 21 | | | |
-| 23.45° | Jun 21 | | | |
-| 23.45° | Dec 21 | | | |
+| 23.4° | Jun 21 | | | |
+| 23.4° | Dec 21 | | | |
 | 45° | Jun 21 | | | |
 | 45° | Dec 21 | | | |
-| 66.55° | Jun 21 | | | |
-| 66.55° | Dec 21 | | | |
+| 66.6° | Jun 21 | | | |
+| 66.6° | Dec 21 | | | |
 | 90° | Jun 21 | | | |
 | 90° | Dec 21 | | | |
 
@@ -508,7 +508,7 @@ Students will numerically integrate solar energy for one day:
 **Sample Calculation Template:**
 
 ```
-Location: 40°N, June 21 (δ = 23.45°)
+Location: 40°N, June 21 (δ = 23.4°)
 
 Time | Altitude (h) | sin(h) | Energy (W/m²)
 -----|-------------|--------|---------------
@@ -531,7 +531,7 @@ Daily total: 850 W/m² × 15.3 h = 13,005 Wh/m² = 13.0 kWh/m²
 **Repeat for:**
 - Same latitude, winter solstice (Dec 21)
 - Equator (0°), both solstices
-- Arctic Circle (66.55°N), both solstices
+- Arctic Circle (66.6°N), both solstices
 
 #### Part 3: Annual Patterns and Climate Zones (15 minutes)
 
@@ -565,11 +565,11 @@ Students match latitudinal bands to climate zones:
 
 | Latitude Range | Sun Pattern | Climate Zone | Example Cities |
 |----------------|-------------|--------------|----------------|
-| 0° - 23.45° | Sun overhead twice/year | Tropical | Singapore, Nairobi |
-| 23.45° - 35° | High sun, hot summers | Subtropical | Cairo, Los Angeles |
+| 0° - 23.4° | Sun overhead twice/year | Tropical | Singapore, Nairobi |
+| 23.4° - 35° | High sun, hot summers | Subtropical | Cairo, Los Angeles |
 | 35° - 60° | Moderate variation | Temperate | New York, Paris |
-| 60° - 66.55° | Large variation | Subarctic | Anchorage, Reykjavik |
-| 66.55° - 90° | Extreme variation, polar phenomena | Polar | Barrow, McMurdo |
+| 60° - 66.6° | Large variation | Subarctic | Anchorage, Reykjavik |
+| 66.6° - 90° | Extreme variation, polar phenomena | Polar | Barrow, McMurdo |
 
 ### Assessment (15 minutes)
 
@@ -605,7 +605,7 @@ Compare three cities at different latitudes (e.g., 0°, 45°, 70°):
 
 **Part 3: Climate Implications (30 points)**
 
-**Research Question:** "How would Earth's climate zones change if axial tilt were 45° instead of 23.45°?"
+**Research Question:** "How would Earth's climate zones change if axial tilt were 45° instead of 23.4°?"
 
 Use Sun in Sky app to:
 1. Set tilt to 45°
@@ -641,7 +641,7 @@ Tasks:
 
 **2. Paleoclimate Connections**
 Research Earth's axial tilt variations:
-- Current tilt: 23.45°
+- Current tilt: 23.4°
 - Range over 41,000-year cycle: 22.1° to 24.5°
 - Investigate Milankovitch cycles
 
@@ -1059,13 +1059,14 @@ Students investigate why low-altitude measurements show largest errors.
 
 **Refraction Formula (simplified):**
 ```
-R ≈ (1/tan(h + 7.31/(h + 4.4))) degrees
+R ≈ 1/tan(h + 7.31/(h + 4.4)) arcminutes
 ```
-Where R = refraction amount in degrees, h = true altitude
+Where R = refraction in arcminutes (divide by 60 for degrees), h = apparent (measured) altitude in degrees,
+and the argument of tan is in degrees. At the horizon R is about 34 arcminutes.
 
 **Task:**
 1. Calculate expected refraction for each measurement
-2. Adjust measured values: h_true = h_measured - R
+2. Adjust measured values: h_true = h_measured - R/60
 3. Recalculate statistics with refraction-corrected data
 4. Does agreement improve?
 

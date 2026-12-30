@@ -6,23 +6,16 @@ Welcome to the complete teacher resources for Sun in Sky!
 
 **New to Sun in Sky?** Start here:
 
-1. Read the [Deployment Guide](deployment.md) to get your app online
+1. Open https://sun-in-sky.johnhenry.me (or see [Deployment](deployment.md) to host your own copy)
 2. Review the [Quick Reference](quick-reference.md) for instant access to features
 3. Explore the [Teacher Guide](teacher-guide.md) for detailed teaching strategies
 4. Try activities from [Classroom Activities](classroom-activities.md)
 
 ## Documentation Overview
 
-### [Deployment Guide](deployment.md)
-**For:** Getting the app online
-**Time:** 20-60 minutes
-**You'll learn:**
-- How to deploy to GitHub Pages, Netlify, or Vercel
-- Step-by-step instructions for non-technical users
-- Troubleshooting common issues
-- How to update your deployed site
-
-**Start here if:** You need to get the app accessible to students
+### [Lesson Plans](lesson-plans/)
+**For:** Teachers
+**Contents:** Full elementary, middle school and high school plans with objectives, materials, assessments and answer keys. The lessons inside the app are shorter versions written for students.
 
 ---
 
@@ -126,7 +119,7 @@ Welcome to the complete teacher resources for Sun in Sky!
 → [Classroom Activities](classroom-activities.md) - Activities 11, 13, 15 (lab reports)
 
 ### "Technology isn't working!"
-→ [Deployment Guide](deployment.md) - Troubleshooting
+→ [Teacher Guide](teacher-guide.md) - Technical Support
 → [Teacher Guide](teacher-guide.md) - Technical Support
 → [Quick Reference](quick-reference.md) - Troubleshooting Quick Fixes
 
@@ -198,21 +191,10 @@ A: Primarily grades 6-12, but adaptable for younger or older students.
 A: Activities range from 5 minutes to 90 minutes. Choose based on your needs.
 
 **Q: What if my students don't understand the graph?**
-A: Start with the 24-hour view and use preset buttons. The Quick Reference has simplified explanations.
+A: Start with the Day view and use preset buttons. The Quick Reference has simplified explanations.
 
 **Q: Can students explore on their own or should I guide them?**
 A: Both! Start with teacher-led demos, then allow guided exploration with specific tasks.
-
-### About Deployment
-
-**Q: Which deployment platform should I use?**
-A: GitHub Pages (free, reliable), Netlify (easiest), or Vercel (modern). All are free and good options.
-
-**Q: What if my school blocks the deployment URL?**
-A: Contact IT with the educational purpose. Deploy to multiple platforms as backups. Run locally if needed.
-
-**Q: How do I update the site after deploying?**
-A: See the "Updating Your Deployed Site" section in the Deployment Guide.
 
 ---
 
@@ -227,7 +209,7 @@ A: See the "Updating Your Deployed Site" section in the Deployment Guide.
 - [ ] Prepare backup plan (screenshots, video)
 
 ### During Class
-- [ ] Start simple (24h view, presets only)
+- [ ] Start simple (Day view, presets only)
 - [ ] Have students predict before testing
 - [ ] One variable at a time
 - [ ] Address misconceptions explicitly
@@ -245,7 +227,7 @@ A: See the "Updating Your Deployed Site" section in the Deployment Guide.
 ## Getting Help
 
 ### Technical Issues
-1. Check [Deployment Guide](deployment.md) - Troubleshooting
+1. Check [Teacher Guide](teacher-guide.md) - Technical Support
 2. Check [Quick Reference](quick-reference.md) - Troubleshooting Quick Fixes
 3. Check [Teacher Guide](teacher-guide.md) - Technical Support
 
@@ -285,6 +267,7 @@ See the main README.md for technical details and attribution.
 ## Quick Links
 
 - **Main README:** [../README.md](../README.md)
+- **Lesson Plans:** [lesson-plans/](lesson-plans/)
 - **Deployment:** [deployment.md](deployment.md)
 - **Quick Reference:** [quick-reference.md](quick-reference.md)
 - **Teacher Guide:** [teacher-guide.md](teacher-guide.md)

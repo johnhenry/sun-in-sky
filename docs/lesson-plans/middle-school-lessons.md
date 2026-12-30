@@ -43,7 +43,7 @@ By the end of this lesson, students will be able to:
 
 **Core Scientific Terms:**
 - **Solar Altitude**: The angle of the sun above the horizon, measured in degrees (0° = horizon, 90° = directly overhead)
-- **Solar Declination**: The sun's angular distance from the celestial equator, ranging from -23.45° to +23.45° on Earth
+- **Solar Declination**: The sun's angular distance from the celestial equator, ranging from -23.4° to +23.4° on Earth
 - **Zenith**: The point directly overhead (90° altitude)
 - **Horizon**: The line where earth meets sky (0° altitude)
 - **Hour Angle**: The angular distance of the sun from solar noon, calculated as 15° × (hour - 12)
@@ -87,13 +87,13 @@ Show images of:
    - X-axis: Time of day (0:00 to 24:00)
    - Y-axis: Solar altitude in degrees
    - Yellow-orange curve: The sun's path across the sky
-   - Purple dot: Current time marker
+   - Sun symbol: Current time marker
    - Orange dashed line: Horizon (0°)
 
 3. Demonstrate the controls:
    - Date slider (change day of year)
    - Latitude slider (change observer location)
-   - Time presets (Midnight, Dawn, Noon, Dusk)
+   - Time presets (Midnight, Morning, Noon, Evening)
    - Play button (animate through the day)
 
 4. Key observation: "Notice how the curve shows negative values. What do you think negative altitude means?" (Sun is below the horizon—nighttime)
@@ -116,11 +116,11 @@ Students complete the following table by moving the time slider and recording al
 |-------------|-------------------|--------------|
 | Midnight (0:00) | | |
 | 3:00 AM | | |
-| 6:00 AM (Dawn) | | |
+| 6:00 AM (Morning) | | |
 | 9:00 AM | | |
 | Noon (12:00) | | |
 | 3:00 PM | | |
-| 6:00 PM (Dusk) | | |
+| 6:00 PM (Evening) | | |
 | 9:00 PM | | |
 
 **For "Sun Position" column, students write:**
@@ -147,7 +147,7 @@ Students will compare solar altitude at noon for five different latitudes, all o
 **Control Variables:**
 - Date: March Equinox (declination = 0°)
 - Time: Noon (12:00)
-- Axial tilt: 23.45° (Earth)
+- Axial tilt: 23.4° (Earth)
 
 **Independent Variable:** Latitude
 **Dependent Variable:** Maximum solar altitude (at noon)
@@ -157,9 +157,9 @@ Students will compare solar altitude at noon for five different latitudes, all o
 | Latitude | Location Type | Max Altitude at Noon | Calculation: 90° - Latitude | Difference |
 |----------|--------------|---------------------|----------------------------|------------|
 | 0° | Equator | | | |
-| 23.45° | Tropic | | | |
+| 23.4° | Tropic | | | |
 | 45° | Mid-latitude | | | |
-| 66.55° | Arctic Circle | | | |
+| 66.6° | Arctic Circle | | | |
 | 90° | North Pole | | | |
 
 **Procedure:**
@@ -188,9 +188,9 @@ Students will compare solar altitude at noon for five different latitudes, all o
 |------|-------------|-------------------|---------------------|---------------------|
 | Jan 1 | 1 | (read from app) | | |
 | Mar Equinox | 80 | 0° | | 0° (baseline) |
-| Jun Solstice | 172 | +23.45° | | |
+| Jun Solstice | 172 | +23.4° | | |
 | Sep Equinox | 266 | 0° | | |
-| Dec Solstice | 355 | -23.45° | | |
+| Dec Solstice | 355 | -23.4° | | |
 
 **Analysis Questions:**
 1. On which date is the sun highest in the sky?
@@ -230,8 +230,8 @@ Students write a 1-2 page report answering:
 1. How does latitude affect solar altitude at noon on the equinox?
 2. How does solar declination affect maximum altitude?
 3. Using the formula: Max Altitude = 90° - |Latitude - Declination|, calculate expected noon altitude for:
-   - 40°N on June 21 (declination = +23.45°)
-   - 40°N on Dec 21 (declination = -23.45°)
+   - 40°N on June 21 (declination = +23.4°)
+   - 40°N on Dec 21 (declination = -23.4°)
    - 0° (equator) on any date with declination = +15°
 
 **Option 2: Design Challenge (Applied)**
@@ -425,9 +425,9 @@ Create a stop-motion video showing the sun's path across the sky:
 | Latitude | Max Altitude | 90° - Lat | Difference |
 |----------|-------------|-----------|------------|
 | 0° | 90° | 90° | 0° |
-| 23.45° | 66.55° | 66.55° | 0° |
+| 23.4° | 66.6° | 66.6° | 0° |
 | 45° | 45° | 45° | 0° |
-| 66.55° | 23.45° | 23.45° | 0° |
+| 66.6° | 23.4° | 23.4° | 0° |
 | 90° | 0° | 0° | 0° |
 
 ### Part D: Seasonal Changes at 45°N
@@ -436,9 +436,9 @@ Create a stop-motion video showing the sun's path across the sky:
 |------|------------|---------------|---------|
 | Jan 1 | ≈-23° | ≈22° | -23° |
 | Mar Equinox | 0° | 45° | 0° |
-| Jun Solstice | +23.45° | 68.4° | +23.45° |
+| Jun Solstice | +23.4° | 68.4° | +23.4° |
 | Sep Equinox | 0° | 45° | 0° |
-| Dec Solstice | -23.45° | 21.6° | -23.45° |
+| Dec Solstice | -23.4° | 21.6° | -23.4° |
 
 **Range:** 68.4° - 21.6° = 46.8° (approximately 2 × axial tilt)
 
@@ -479,10 +479,10 @@ By the end of this lesson, students will be able to:
 **Core Scientific Terms:**
 - **Midnight Sun**: Phenomenon occurring in polar regions where the sun remains visible above the horizon for 24 continuous hours
 - **Polar Night**: Phenomenon occurring in polar regions where the sun remains below the horizon for 24 continuous hours
-- **Arctic Circle**: The latitude line at 66.55°N (or 90° - axial tilt), marking where midnight sun and polar night can occur
-- **Antarctic Circle**: The latitude line at 66.55°S, marking the southern limit of polar phenomena
+- **Arctic Circle**: The latitude line at 66.6°N (or 90° - axial tilt), marking where midnight sun and polar night can occur
+- **Antarctic Circle**: The latitude line at 66.6°S, marking the southern limit of polar phenomena
 - **Polar Regions**: Areas within the Arctic or Antarctic Circles
-- **Axial Tilt (Obliquity)**: The angle Earth's rotational axis tilts relative to its orbital plane (23.45° for Earth)
+- **Axial Tilt (Obliquity)**: The angle Earth's rotational axis tilts relative to the perpendicular to its orbital plane (23.4° for Earth)
 - **Solstice**: The day when the sun reaches maximum declination, causing extreme daylight variation in polar regions
 
 **Supporting Terms:**
@@ -539,7 +539,7 @@ Present these fascinating facts:
 **Scientific Prediction:**
 Before using the app, students predict:
 - "I think midnight sun occurs at latitudes beyond _____° because _____"
-- "I think this is related to Earth's axial tilt of 23.45° because _____"
+- "I think this is related to Earth's axial tilt of 23.4° because _____"
 
 **Experimental Setup:**
 - Date: June Solstice (day 172)
@@ -555,7 +555,7 @@ Students systematically test latitudes and record results:
 | 60°N | | Yes / No | |
 | 63°N | | Yes / No | |
 | 66°N | | Yes / No | |
-| 66.55°N | | Yes / No | |
+| 66.6°N | | Yes / No | |
 | 67°N | | Yes / No | |
 | 70°N | | Yes / No | |
 | 75°N | | Yes / No | |
@@ -575,7 +575,7 @@ Students systematically test latitudes and record results:
 4. At the North Pole (90°), what is the sun's altitude at midnight?
 
 **Key Discovery:**
-Students should discover that the Arctic Circle is at 66.55°N (90° - 23.45°), and this is not a coincidence—it's mathematically determined by Earth's axial tilt.
+Students should discover that the Arctic Circle is at 66.6°N (90° - 23.4°), and this is not a coincidence—it's mathematically determined by Earth's axial tilt.
 
 ### Part B: Investigating Polar Night (15 minutes)
 
@@ -591,7 +591,7 @@ Students should discover that the Arctic Circle is at 66.55°N (90° - 23.45°),
 | Latitude | Maximum Altitude (at noon) | Does Sun Rise? | Daylight Hours |
 |----------|---------------------------|----------------|----------------|
 | 60°N | | Yes / No | |
-| 66.55°N | | Yes / No | |
+| 66.6°N | | Yes / No | |
 | 70°N | | Yes / No | |
 | 75°N | | Yes / No | |
 | 80°N | | Yes / No | |
@@ -606,7 +606,7 @@ Students should discover that the Arctic Circle is at 66.55°N (90° - 23.45°),
 **Mathematical Connection:**
 At the poles:
 - Summer solstice altitude = axial tilt (23.4°)
-- Winter solstice altitude = -axial tilt (-23.45°)
+- Winter solstice altitude = -axial tilt (-23.4°)
 - The sun circles the horizon without setting or rising!
 
 ## Main Activity - Day 2 (35 minutes)
@@ -708,8 +708,8 @@ Watch the year-long animation and sketch the general pattern:
 **During Investigation Checks:**
 Circulate and ask:
 - "Show me on the graph where midnight sun is occurring"
-- "Explain why the Arctic Circle is at 66.55°"
-- "What would happen if Earth's tilt was 30° instead of 23.45°?"
+- "Explain why the Arctic Circle is at 66.6°"
+- "What would happen if Earth's tilt was 30° instead of 23.4°?"
 
 **Quick Check Quiz (5 questions):**
 1. Midnight sun occurs when the sun's minimum altitude is _____ (above/below) the horizon
@@ -777,7 +777,7 @@ Challenge: Derive the formula for the number of days of midnight sun at a given 
 Hints:
 - Relate to solar declination formula
 - Consider when minimum altitude > 0°
-- Account for Earth's 23.45° tilt
+- Account for Earth's 23.4° tilt
 - Compare predictions to app data
 
 **2. Climate Impact Research**
@@ -794,9 +794,9 @@ Create a comparison chart:
 | Planet | Axial Tilt | Arctic Circle | Days of Midnight Sun at 80° | Notes |
 |--------|-----------|--------------|----------------------------|--------|
 | Mercury | 0.03° | | | |
-| Earth | 23.45° | 66.55° | | |
+| Earth | 23.4° | 66.6° | | |
 | Mars | 25.2° | | | |
-| Uranus | 82.2° | | | Extreme! |
+| Uranus | 97.8° | | | Extreme! |
 
 ### For All Students
 
@@ -831,7 +831,7 @@ Research early polar explorers:
 - Create a physical model with a styrofoam ball and flashlight for hands-on learning
 
 **Simplified Data Collection:**
-- Reduce number of latitudes to test (just 60°, 66.55°, 75°, 90°)
+- Reduce number of latitudes to test (just 60°, 66.6°, 75°, 90°)
 - Reduce number of dates to investigate (just solstices and equinoxes)
 - Provide partially completed data tables
 - Allow students to work in groups of 3-4
@@ -854,12 +854,12 @@ Instead of open-ended analysis, provide:
 1. Calculate the exact date when midnight sun begins and ends at 70°N:
    - Occurs when solar declination ≥ (90° - latitude)
    - At 70°N: when declination ≥ 20°
-   - Solve: 23.45 × sin(2π/365 × (day - 81)) = 20
+   - Solve: 23.4 × sin(2π/365 × (day - 81)) = 20
    - Find two solutions (start and end dates)
 
 2. Derive the formula for daylight hours as a function of latitude and declination
 
-3. Calculate how many days of midnight sun occur at the exact Arctic Circle (66.55°N)
+3. Calculate how many days of midnight sun occur at the exact Arctic Circle (66.6°N)
    - Answer: Exactly 1 day (at summer solstice)
 
 **Research Projects:**
@@ -941,7 +941,7 @@ Instead of open-ended analysis, provide:
 1. **"Midnight sun means the sun is directly overhead at midnight"**
    - Correction: The sun is low on the horizon, just never sets
    - At the Arctic Circle, midnight sun barely grazes the horizon
-   - Even at North Pole, maximum altitude is only 23.45°
+   - Even at North Pole, maximum altitude is only 23.4°
 
 2. **"Polar night means complete darkness"**
    - Correction: There is still twilight for several hours per day at most locations
@@ -1019,22 +1019,22 @@ Instead of open-ended analysis, provide:
 | 60°N | ≈-4° | Yes | ≈18.5h |
 | 63°N | ≈-1° | Yes | ≈20.5h |
 | 66°N | ≈+0.5° | No | ≈24h |
-| 66.55°N | ≈+1° | No | 24h |
+| 66.6°N | ≈+1° | No | 24h |
 | 70°N | ≈+3° | No | 24h |
 | 80°N | ≈+13° | No | 24h |
-| 90°N | ≈+23.45° | No | 24h |
+| 90°N | ≈+23.4° | No | 24h |
 
-**Key Finding:** Arctic Circle begins at ≈66.55°N (90° - 23.45°)
+**Key Finding:** Arctic Circle begins at ≈66.6°N (90° - 23.4°)
 
 ### Part B: Polar Night Discovery (December Solstice)
 
 | Latitude | Max Altitude | Does Sun Rise? | Daylight |
 |----------|-------------|----------------|----------|
 | 60°N | ≈+6° | Yes | ≈5.5h |
-| 66.55°N | ≈-1° | No | 0h |
+| 66.6°N | ≈-1° | No | 0h |
 | 70°N | ≈-3° | No | 0h |
 | 80°N | ≈-13° | No | 0h |
-| 90°N | ≈-23.45° | No | 0h |
+| 90°N | ≈-23.4° | No | 0h |
 
 ### Part C: Daylight Hours Throughout Year
 
@@ -1059,8 +1059,8 @@ Instead of open-ended analysis, provide:
 
 **At 90°N:**
 - Crosses horizon 2 times per year (equinoxes)
-- Maximum altitude: +23.45° (June solstice)
-- Minimum altitude: -23.45° (December solstice)
+- Maximum altitude: +23.4° (June solstice)
+- Minimum altitude: -23.4° (December solstice)
 - Pattern: Smooth curve from negative to positive and back
 
 **At 45°N:**
@@ -1115,7 +1115,7 @@ By the end of this lesson, students will be able to:
 - **Solar Intensity**: The amount of solar energy reaching a given area, measured in watts per square meter (W/m²)
 - **Angle of Incidence**: The angle at which sunlight strikes Earth's surface
 - **Climate Zone**: Large area with characteristic weather patterns, determined primarily by latitude
-- **Tropical Zone**: Region between Tropics of Cancer and Capricorn (±23.45°) where sun can reach zenith
+- **Tropical Zone**: Region between Tropics of Cancer and Capricorn (±23.4°) where sun can reach zenith
 - **Temperate Zone**: Mid-latitude regions between tropics and arctic circles
 - **Polar Zone**: Regions within Arctic or Antarctic Circles
 - **Insolation**: Incoming solar radiation reaching Earth's surface
@@ -1510,7 +1510,7 @@ Steps:
 Research question: "How might changing axial tilt affect climate zones?"
 
 Investigation:
-1. Use the app to set axial tilt to 30° (instead of 23.45°)
+1. Use the app to set axial tilt to 30° (instead of 23.4°)
 2. Recalculate tropical and arctic boundaries
 3. Determine new maximum altitudes at various latitudes
 4. Predict how climate zones would shift
@@ -1798,9 +1798,9 @@ By the end of this lesson, students will be able to:
 - **Habitable Zone**: Region around a star where liquid water could exist on a planet's surface
 
 **Planetary Characteristics:**
-- **Earth**: 23.45° tilt, moderate seasons, arctic circles at ±66.55°
+- **Earth**: 23.4° tilt, moderate seasons, arctic circles at ±66.6°
 - **Mars**: 25.2° tilt, similar to Earth but more extreme due to elliptical orbit
-- **Uranus**: 82.23° tilt, essentially orbits "on its side," extreme seasons
+- **Uranus**: 97.8° tilt, essentially orbits "on its side," extreme seasons
 - **Mercury**: 0.03° tilt, virtually no seasons
 - **Jupiter**: 3.1° tilt, minimal seasons
 
@@ -1815,9 +1815,9 @@ By the end of this lesson, students will be able to:
 
 **Visual Presentation:**
 Show images of the solar system with planets at correct orientations:
-- Earth: Tilted 23.45°, "normal" appearance
+- Earth: Tilted 23.4°, "normal" appearance
 - Mars: Tilted 25.2°, very similar to Earth
-- Uranus: Tilted 82.23°, practically on its side!
+- Uranus: Tilted 97.8°, practically on its side!
 
 **Mind-Bending Question:**
 "What would happen to Earth's seasons if our planet were tilted like Uranus? Would the tropics be at the equator or near the poles? Could humans survive?"
@@ -1859,9 +1859,9 @@ Scientists use models similar to Sun in Sky to predict:
 **Introduction to the Three Planets:**
 
 **Earth (Our Baseline):**
-- Axial tilt: 23.45°
-- Tropics at: ±23.45°
-- Arctic Circles at: ±66.55°
+- Axial tilt: 23.4°
+- Tropics at: ±23.4°
+- Arctic Circles at: ±66.6°
 - Seasonal character: Moderate
 - Year length: 365 days
 
@@ -1874,8 +1874,8 @@ Scientists use models similar to Sun in Sky to predict:
 - Additional factor: Highly elliptical orbit intensifies seasons
 
 **Uranus (The Extreme):**
-- Axial tilt: 82.23°
-- Tropics at: ±82.23° (almost at the poles!)
+- Axial tilt: 97.8°
+- Tropics at: ±97.8° (almost at the poles!)
 - Arctic Circles at: ±7.77° (almost at the equator!)
 - Seasonal character: Extreme polar seasons
 - Year length: 84 Earth years
@@ -1885,7 +1885,7 @@ Scientists use models similar to Sun in Sky to predict:
 Students will use the "Axial Tilt" presets:
 1. Set to 23.4° for Earth
 2. Set to 25.2° for Mars
-3. Set to 82.2° for Uranus
+3. Click the Uranus preset (97.8°; its seasons are those of an 82.2° tilt)
 
 **Initial Observation:**
 As students change the tilt, watch the yellow and blue markers on the latitude slider:
@@ -1919,9 +1919,9 @@ Switch axial tilt to 25.2° and repeat:
 | Winter | Dec 21 | | | | |
 | **Range** | | (Summer - Winter) | | | |
 
-**Data Collection: Uranus (82.2° tilt)**
+**Data Collection: Uranus (97.8° tilt, seasons like 82.2°)**
 
-Switch axial tilt to 82.2° and repeat:
+Click the Uranus preset and repeat:
 
 | Season | Date | Maximum Altitude at Noon | Minimum Altitude (Midnight) | Daylight Hours | Notes |
 |--------|------|------------------------|---------------------------|----------------|--------|
@@ -1935,7 +1935,7 @@ Switch axial tilt to 82.2° and repeat:
 |--------|-----------|---------------|---------------|-------|----------------|----------------|-------------------|
 | Earth | 23.4° | | | | | | Moderate |
 | Mars | 25.2° | | | | | | |
-| Uranus | 82.2° | | | | | | |
+| Uranus | 97.8° | | | | | | |
 
 **Guided Discovery Questions:**
 
@@ -1982,7 +1982,7 @@ Before using the app, students calculate expected boundaries:
 | Mercury | 0° | | | |
 | Earth | 23.4° | | | |
 | Mars | 25.2° | | | |
-| Uranus | 82.2° | | | |
+| Uranus | 97.8° | | | |
 | Hypothetical | 45° | | | |
 
 **App Verification:**
@@ -1991,9 +1991,9 @@ Students set each tilt value and observe the yellow (tropic) and blue (arctic) m
 **Calculation: Climate Zone Sizes**
 
 For Earth:
-- **Tropical zone**: From -23.45° to +23.45° = 46.8° total width
-- **Temperate zones**: From 23.4° to 66.55° (North and South) = 43.15° width each
-- **Polar zones**: From 66.55° to 90° (North and South) = 23.45° width each
+- **Tropical zone**: From -23.4° to +23.4° = 46.8° total width
+- **Temperate zones**: From 23.4° to 66.6° (North and South) = 43.15° width each
+- **Polar zones**: From 66.6° to 90° (North and South) = 23.4° width each
 
 Students calculate the same for Mars and Uranus.
 
@@ -2034,7 +2034,7 @@ Students draw three circles representing the three planets, divided into zones:
 
 **Background Information:**
 - Uranus's year = 84 Earth years
-- Rotates "on its side" with 82.23° tilt
+- Rotates "on its side" with 97.8° tilt
 - During solstice, one pole points almost directly at the sun
 - Essentially, the sun rises once and sets once every 84 years at the poles
 
@@ -2397,7 +2397,7 @@ Create a physical model showing:
 ### Preparation Checklist
 
 **Before Class:**
-- [ ] Test app tilt presets (23.4°, 25.2°, 82.2°)
+- [ ] Test app planet presets (Earth 23.4°, Mars 25.2°, Uranus 97.8°)
 - [ ] Print planetary fact sheets for reference
 - [ ] Prepare physical models if using (balls and skewers)
 - [ ] Load comparison images of planets
@@ -2436,11 +2436,11 @@ Create a physical model showing:
 **Planetary Tilt Values:**
 - Mercury: 0.03°
 - Venus: 177.4° (retrograde)
-- Earth: 23.45°
+- Earth: 23.4°
 - Mars: 25.2°
 - Jupiter: 3.1°
 - Saturn: 26.7°
-- Uranus: 82.23°
+- Uranus: 97.8°
 - Neptune: 28.3°
 
 **Uranus Facts for Context:**
@@ -2474,7 +2474,7 @@ Create a physical model showing:
 |--------|------|-----------|-----------|-------|-----------|-----------|
 | Earth | 23.4° | 68.4° | 21.6° | 46.8° | ~15.5h | ~8.5h |
 | Mars | 25.2° | 70.2° | 19.8° | 50.4° | ~16h | ~8h |
-| Uranus | 82.2° | 127.2° | -37.2° | 164.4° | 24h | 0h |
+| Uranus | 97.8° | 127.2° | -37.2° | 164.4° | 24h | 0h |
 
 **Key Insights:**
 - Uranus at 45°N experiences midnight sun in summer and polar night in winter!
@@ -2486,9 +2486,9 @@ Create a physical model showing:
 | Planet | Tilt | Tropic Lat | Arctic Lat | Climate Zones |
 |--------|------|-----------|-----------|---------------|
 | Mercury | 0° | 0° (none) | 90° (none) | All temperate (but no seasons) |
-| Earth | 23.45° | ±23.45° | ±66.55° | Balanced |
+| Earth | 23.4° | ±23.4° | ±66.6° | Balanced |
 | Mars | 25.2° | ±25.2° | ±64.8° | Similar to Earth |
-| Uranus | 82.2° | ±82.2° | ±7.8° | Almost all polar |
+| Uranus | 97.8° | ±82.2° | ±7.8° | Almost all polar |
 | 45° Hypothetical | 45° | ±45° | ±45° | Tropics = Arctic (extreme!) |
 
 **Climate Zone Sizes:**

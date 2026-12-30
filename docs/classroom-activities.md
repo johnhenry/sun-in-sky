@@ -53,25 +53,25 @@ Students identify seasons based on sun path patterns.
 **Scenario A:**
 - Latitude: 40°
 - Date: June 21
-- View: 24 Hours
+- View: Day
 - **Answer:** Summer, Northern Hemisphere (high sun path, long daylight)
 
 **Scenario B:**
 - Latitude: -40°
 - Date: June 21
-- View: 24 Hours
+- View: Day
 - **Answer:** Winter, Southern Hemisphere (low sun path, short daylight)
 
 **Scenario C:**
 - Latitude: 0°
 - Date: Any date
-- View: 24 Hours
+- View: Day
 - **Answer:** No seasons at equator (always similar)
 
 **Scenario D:**
 - Latitude: 70°
 - Date: December 21
-- View: 24 Hours
+- View: Day
 - **Answer:** Winter, Northern Hemisphere - Polar Night! (sun never rises)
 
 ### Discussion Points
@@ -96,7 +96,7 @@ Students quickly find latitudes with specific characteristics.
 
 ### Setup
 - Students work individually or in pairs
-- Everyone starts at 45° latitude, June Solstice, 24h view
+- Everyone starts at 45° latitude, June Solstice, Day view
 
 ### Challenges
 
@@ -165,7 +165,7 @@ Check and record actual values:
 - December daylight: _____ hours, max altitude: _____ °
 
 #### Prediction 2
-**Setup:** December Solstice, 24h view, change latitude from 0° to 60°
+**Setup:** December Solstice, Day view, change latitude from 0° to 60°
 
 Predict:
 - Will daylight hours increase or decrease? _________
@@ -281,7 +281,7 @@ Compare characteristics of equinoxes and solstices.
 
 ### Data Collection Table
 
-**Setup:** Latitude 45°, 24 Hours view
+**Setup:** Latitude 45°, Day view
 
 | Date | Max Sun Altitude | Daylight Hours | Declination | Sunrise Time | Sunset Time |
 |------|------------------|----------------|-------------|--------------|-------------|
@@ -336,7 +336,7 @@ Students investigate sun position on their birthday at different locations.
 
 **Latitude of my city:** _____ ° (look up or estimate)
 
-Use 24 Hours view:
+Use Day view:
 - Maximum sun altitude: _____ °
 - Daylight hours: _____ hours
 - Sunrise time: _____
@@ -392,7 +392,7 @@ Compare sun patterns at famous cities worldwide.
 ### City Investigation
 
 **Date:** Keep constant (use today's date or June Solstice)
-**View:** 24 Hours
+**View:** Day
 
 Visit each city and record data:
 
@@ -447,7 +447,7 @@ Explore what Earth would be like without axial tilt.
 
 #### Part 1: Earth's Current Reality
 
-**Settings:** Latitude 45°, Axial Tilt 23.4°, 365 Days view
+**Settings:** Latitude 45°, Axial Tilt 23.4°, Year view
 
 Observations:
 - Describe the curve shape: _______________
@@ -466,7 +466,7 @@ Observations:
 
 #### Part 3: Comparison Table
 
-Test multiple latitudes with 0° tilt, June Solstice, 24h view:
+Test multiple latitudes with 0° tilt, June Solstice, Day view:
 
 | Latitude | Daylight Hours | Max Altitude | Temp (predict) |
 |----------|----------------|--------------|----------------|
@@ -524,7 +524,7 @@ Understand the relationship between axial tilt and Arctic Circle location.
 
 ### Part 1: Finding the Pattern
 
-**Setup:** Use your local latitude (or 45°), June Solstice, 24h view
+**Setup:** Use your local latitude (or 45°), June Solstice, Day view
 
 Complete the table:
 
@@ -601,7 +601,7 @@ Create a graph showing how daylight hours change throughout the year.
 
 ### Data Collection
 
-**Setup:** Choose a latitude (recommend 45°), 24 Hours view
+**Setup:** Choose a latitude (recommend 45°), Day view
 
 Record daylight hours for each date:
 
@@ -701,7 +701,7 @@ Systematically investigate how latitude affects seasonal patterns.
 
 **Latitude being tested:** _____ °
 
-Use 24 Hours view, collect data for each date:
+Use Day view, collect data for each date:
 
 | Date | Max Sun Altitude | Min Sun Altitude | Daylight Hours | Notes |
 |------|------------------|------------------|----------------|-------|
@@ -919,7 +919,7 @@ Investigate why hemispheres have opposite seasons.
 
 **Pick a latitude:** 40° for Partner A, -40° for Partner B
 
-**Date:** June 21 (Summer Solstice), 24 Hours view
+**Date:** June 21 (Summer Solstice), Day view
 
 #### Partner A (40°) - Northern Hemisphere
 
@@ -969,7 +969,7 @@ Test and record - were you correct?
 
 ### Part 3: Year View Comparison
 
-Both partners switch to 365 Days view at their latitudes.
+Both partners switch to Year view at their latitudes.
 
 Sketch both curves on the same graph (use different colors).
 
@@ -1035,7 +1035,7 @@ Your Mars base needs:
 
 ### Investigation
 
-**Setup:** Axial Tilt 25.2° (Mars preset), 24 Hours view
+**Setup:** Axial Tilt 25.2° (Mars preset), Day view
 
 Test these candidate latitudes:
 
@@ -1175,12 +1175,12 @@ Find a latitude/date where daylight hours is exactly 20.0 hours.
 #### Challenge 4: Arctic Edge
 Find the exact latitude where the sun just touches the horizon at midnight on June 21.
 - Latitude: _____
-- **Answer:** 66.55° (Arctic Circle)
+- **Answer:** 66.6° (Arctic Circle)
 
 #### Challenge 5: Tropical Boundary
 Find the northernmost latitude where the sun can be directly overhead.
 - Latitude: _____
-- **Answer:** 23.45° (Tropic of Cancer)
+- **Answer:** 23.4° (Tropic of Cancer)
 
 #### Challenge 6: Sun on Horizon
 Find a date/latitude where the maximum sun altitude is exactly 0° (sun just skims horizon all day).
@@ -1196,7 +1196,7 @@ Find a latitude where sunrise and sunset happen at exactly the same time (within
 
 #### Challenge 8: Fastest Change
 Find a latitude where daylight changes most rapidly around equinoxes.
-- **Hint:** Compare daily change in 365-day view
+- **Hint:** Compare daily change in Year view
 - Latitude: _____
 - **Answer:** Higher latitudes show fastest change (~70-80°)
 
@@ -1259,7 +1259,7 @@ Trade with another team and solve!
 - Allow partner work
 - Reduce number of scenarios to test
 - Give specific step-by-step instructions
-- Focus on 24-hour view only
+- Focus on Day view only
 
 **For advanced students:**
 - Add mathematical calculations

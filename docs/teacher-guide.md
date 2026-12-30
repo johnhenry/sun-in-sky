@@ -31,7 +31,7 @@ Sun in Sky is an interactive web application that visualizes how the sun's altit
 
 ### Key Features at a Glance
 
-- **Two visualization modes:** 24-hour daily view and 365-day yearly view
+- **Two visualization modes:** daily view and yearly view
 - **Interactive controls:** Latitude slider, axial tilt adjustment, date/time selector
 - **Astronomical accuracy:** Based on real solar position calculations
 - **Planetary presets:** Compare Earth, Mars, and Uranus
@@ -81,7 +81,7 @@ This tool supports learning standards including:
 
 1. **Solar altitude:** Angle of sun above horizon
 2. **Declination:** Sun's position relative to equator
-3. **Axial tilt:** Earth's 23.45° tilt and its effects
+3. **Axial tilt:** Earth's 23.4° tilt and its effects
 4. **Solstices:** Maximum and minimum declination
 5. **Equinoxes:** Equal day and night
 6. **Arctic/Antarctic circles:** Regions experiencing extreme day/night
@@ -100,14 +100,14 @@ This tool supports learning standards including:
 
 2. **Test basic controls:**
    - Click the play button to animate sun movement
-   - Drag the timeline slider
-   - Toggle between "24 Hours" and "365 Days" views
+   - Drag the Time and Date sliders
+   - Toggle between "Day" and "Year" views
    - Adjust latitude slider
 
 3. **Familiarize yourself with the display:**
    - Orange dashed line = horizon (0°)
    - Yellow/orange curve = sun's path
-   - Purple dot = current position
+   - Sun symbol = current position
    - Stats bar shows key information
 
 ### Your First Demonstration (10 minutes)
@@ -117,7 +117,7 @@ This tool supports learning standards including:
 1. **Start with defaults:**
    - Latitude: 45° (mid-latitude)
    - Date: June Solstice
-   - View: 24 Hours
+   - View: Day
 
 2. **Demonstrate summer:**
    - "Notice the sun rises high in the sky (60°+)"
@@ -147,7 +147,7 @@ This tool supports learning standards including:
 
 ### 1. View Modes
 
-#### 24 Hours View (Daily)
+#### Day View (Daily)
 - **What it shows:** Sun's path across the sky during one day
 - **X-axis:** Time of day (00:00 to 24:00)
 - **Best for:** Understanding daily sun movement, sunrise/sunset times
@@ -159,14 +159,14 @@ This tool supports learning standards including:
 - Equinox reference line (gray dashed) - shows difference from equal-day
 - Daylight hours displayed in stats
 
-#### 365 Days View (Yearly)
-- **What it shows:** How sun's altitude at a specific time changes through the year
+#### Year View (Yearly)
+- **What it shows:** The highest (noon) and lowest (midnight) altitude on every day of the year
 - **X-axis:** Months (Jan - Dec)
 - **Best for:** Understanding seasonal patterns, annual cycles
 - **Teaching tip:** Use after students understand daily view
 
 **Key features in this view:**
-- Season markers (Spring, Summer, Fall, Winter)
+- Season markers (equinoxes and solstices)
 - Shows the "wave" pattern of seasonal change
 - Demonstrates solstices (peaks/valleys) and equinoxes (crossings)
 
@@ -175,8 +175,8 @@ This tool supports learning standards including:
 #### Latitude Slider (-90° to +90°)
 - **What it does:** Changes location from South Pole to North Pole
 - **Visual markers:**
-  - Yellow ticks: Tropics (±23.45°)
-  - Blue ticks: Arctic Circles (±66.55°)
+  - Yellow ticks: Tropics (±23.4°)
+  - Blue ticks: Arctic Circles (±66.6°)
 - **Quick presets:** Click labels for instant jumps
 
 **Teaching progression:**
@@ -185,14 +185,14 @@ This tool supports learning standards including:
 3. Try 70° (Arctic) - extreme seasonal variation
 4. Compare 45° North vs -45° South - opposite seasons!
 
-#### Axial Tilt Slider (0° to 90°)
+#### Axial Tilt Slider (0° to 180°)
 - **What it does:** Changes Earth's tilt (or simulates other planets)
-- **Earth's actual tilt:** 23.45°
+- **Earth's actual tilt:** 23.4°
 - **Presets available:**
   - 0° - No tilt (no seasons!)
   - 23.4° - Earth
   - 25.2° - Mars
-  - 82.2° - Uranus (extreme!)
+  - 97.8° - Uranus (extreme!)
 
 **"What if?" scenarios:**
 - 0° tilt: "What if Earth wasn't tilted?" (Always 12-hour days everywhere!)
@@ -205,15 +205,15 @@ This tool supports learning standards including:
 - These update automatically as you adjust tilt!
 
 #### Date/Time Control
-- **Timeline slider:** Drag to change date and time
-- **Play button:** Animate sun movement (auto-pause at end)
+- **Time and Date sliders:** Set the time of day and the day of the year
+- **Play button:** Animate sun movement (loops back to the start)
 - **Date presets:** Quick jumps to key dates
   - Jan 1
   - Mar Equinox (~ Mar 20)
   - Jun Solstice (~ Jun 21)
   - Sep Equinox (~ Sep 22)
   - Dec Solstice (~ Dec 21)
-- **Time presets:** Midnight, Dawn, Noon, Dusk
+- **Time presets:** Midnight, Morning, Noon, Evening
 
 **Teaching tip:** Use presets for quick comparisons. Have students predict what they'll see before clicking!
 
@@ -250,11 +250,11 @@ Shows real-time information:
 - **Altitude:** Current sun angle (-90° to +90°)
   - Positive = above horizon (day)
   - Negative = below horizon (night)
-- **Declination:** Sun's position (-23.45° to +23.45° for Earth)
+- **Declination:** Sun's position (-23.4° to +23.4° for Earth)
   - 0° at equinoxes
-  - +23.45° at June solstice
-  - -23.45° at December solstice
-- **Daylight:** Hours of sunlight (24-hour view only)
+  - +23.4° at June solstice
+  - -23.4° at December solstice
+- **Daylight:** Hours of sunlight (Day view only)
 - **Sunrise/Sunset times:** When available (normal days only)
 - **Special markers:**
   - "Midnight Sun" when sun never sets
@@ -264,7 +264,7 @@ Shows real-time information:
 
 **Color coding:**
 - Yellow/orange gradient = sun's path
-- Purple dot = current time/position
+- Sun symbol = current time/position
 - Orange dashed line = horizon (0°)
 - Gray dashed line = equinox reference (daily view)
 - Dark overlay = nighttime (below horizon)
@@ -272,10 +272,10 @@ Shows real-time information:
 - Red/pink circle = sunset
 
 **Seasonal markers (yearly view):**
-- Green line = Spring equinox
-- Yellow line = Summer solstice
-- Orange line = Fall equinox
-- Blue line = Winter solstice
+- Green line = March equinox
+- Yellow line = June solstice
+- Orange line = September equinox
+- Blue line = December solstice
 
 ---
 
@@ -285,12 +285,12 @@ Shows real-time information:
 
 #### Teaching Seasons
 1. Set latitude to 45° (student's local latitude even better!)
-2. Start with June Solstice, 24-hour view
+2. Start with June Solstice, Day view
 3. Show high sun path and long daylight
 4. Jump to December Solstice
 5. Discuss why the difference exists
 6. Adjust axial tilt to 0° - "What if no tilt?"
-7. Switch to 365-day view to see full cycle
+7. Switch to Year view to see full cycle
 
 #### Teaching Latitude Effects
 1. Keep date constant (pick an equinox for simplicity)
@@ -302,7 +302,7 @@ Shows real-time information:
 
 #### Teaching Equinoxes vs Solstices
 1. Use 45° latitude for clear differences
-2. 24-hour view
+2. Day view
 3. Set to March Equinox
 4. Note: ~12 hours daylight, moderate maximum altitude
 5. Jump to June Solstice
@@ -313,7 +313,7 @@ Shows real-time information:
 #### Teaching Extreme Phenomena
 1. Set latitude to 70° (above Arctic Circle)
 2. June Solstice
-3. 24-hour view
+3. Day view
 4. Show midnight sun (sun never sets!)
 5. Switch to December Solstice
 6. Show polar night (sun never rises!)
@@ -384,8 +384,8 @@ Shows real-time information:
 
 **Q: "Why are there two views?"**
 **A:**
-- 24 Hours: See what happens during one day
-- 365 Days: See what happens throughout a whole year
+- Day: See what happens during one day
+- Year: See what happens throughout a whole year
 
 ### Intermediate Questions
 
@@ -398,14 +398,14 @@ Shows real-time information:
 **Q: "What's declination?"**
 **A:** It's the sun's position north or south of the equator:
 - 0° at equinoxes (sun crosses equator)
-- +23.45° at June solstice (sun is north)
-- -23.45° at December solstice (sun is south)
+- +23.4° at June solstice (sun is north)
+- -23.4° at December solstice (sun is south)
 - This is what causes seasons!
 
 **Q: "Why doesn't the equator have seasons?"**
 **A:** It does, but they're very subtle! Show:
 1. Set latitude to 0°
-2. 365-day view
+2. Year view
 3. Note: Line is nearly flat
 4. Explain: Sun is always high (67°-90°), always ~12-hour days
 
@@ -413,19 +413,19 @@ Shows real-time information:
 **A:** When you're above the Arctic Circle (or below Antarctic) during summer solstice, Earth's tilt keeps the sun above the horizon all day. Demonstrate:
 1. Latitude 70°
 2. June Solstice
-3. 24-hour view
+3. Day view
 4. Show: Sun dips low but never goes below horizon
 
 ### Advanced Questions
 
 **Q: "Why is the Arctic Circle at 66.5° latitude?"**
 **A:** It's mathematically related to Earth's tilt:
-- Arctic Circle = 90° - 23.45° (tilt) = 66.55°
+- Arctic Circle = 90° - 23.4° (tilt) = 66.6°
 - This is the southernmost latitude that experiences midnight sun
 - Try adjusting tilt - watch the Arctic Circle markers move!
 
 **Q: "Would Mars have seasons like Earth?"**
-**A:** Yes! Mars has 25.2° tilt (close to Earth's 23.45°). Try:
+**A:** Yes! Mars has 25.2° tilt (close to Earth's 23.4°). Try:
 1. Set axial tilt to 25.19° (Mars preset)
 2. Notice: Very similar to Earth!
 3. Mars seasons are about twice as long (687-day year)
@@ -449,7 +449,7 @@ Shows real-time information:
 1. Set latitude to student's location
 2. Try different dates
 3. If max altitude never reaches 90°, explain:
-   - Sun is only overhead between ±23.45° (the tropics)
+   - Sun is only overhead between ±23.4° (the tropics)
    - This is the farthest north/south the sun's declination reaches
 
 ---
@@ -592,7 +592,7 @@ Give students specific tasks:
 
 **Engage (5 min):**
 - Hook: "Has anyone experienced midnight sun or very long summer days?"
-- Show dramatic example: 80° latitude, June solstice, 24-hour view
+- Show dramatic example: 80° latitude, June solstice, Day view
 
 **Explore (15 min):**
 - Student investigation worksheet (see Classroom Activities)
@@ -729,7 +729,7 @@ Compare two scenarios:
 
 **Analysis level:**
 1. Compare sun paths at 30°N and 30°S on the same date. What do you notice?
-2. Why is the Arctic Circle located at 66.55°N? How is this related to Earth's tilt?
+2. Why is the Arctic Circle located at 66.6°N? How is this related to Earth's tilt?
 3. Analyze how life would be different on a planet with 45° axial tilt.
 
 **Synthesis level:**
@@ -744,9 +744,9 @@ Compare two scenarios:
 ### For Struggling Students
 
 **Simplified approach:**
-1. Focus on 24-hour view only
+1. Focus on Day view only
 2. Use only preset buttons (avoid sliders initially)
-3. Limit variables: keep tilt at Earth's 23.45°
+3. Limit variables: keep tilt at Earth's 23.4°
 4. Compare only two scenarios at a time
 5. Provide step-by-step worksheets with screenshots
 
@@ -773,7 +773,7 @@ Compare two scenarios:
 ### For Advanced Students
 
 **Extended challenges:**
-1. Use 365-day view extensively
+1. Use Year view extensively
 2. Adjust axial tilt freely
 3. Make mathematical predictions before testing
 4. Investigate multiple variables simultaneously
@@ -997,7 +997,7 @@ Access at http://localhost:5173
 
 ### Top 10 Teaching Tips
 
-1. **Start simple:** Use 24-hour view and presets before free exploration
+1. **Start simple:** Use Day view and presets before free exploration
 2. **Predict first:** Always have students predict before revealing
 3. **One change at a time:** Don't adjust multiple variables simultaneously
 4. **Use local context:** Start with your city's latitude

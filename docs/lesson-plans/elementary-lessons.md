@@ -54,7 +54,7 @@ By the end of this lesson, students will be able to:
 Point out to students:
 - The orange dashed line across the middle is the **horizon** (0°)
 - The curved line shows the sun's path through the sky
-- The purple dot shows where the sun is right now
+- The sun symbol shows where the sun is right now
 - The orange circle shows **sunrise** (when the sun crosses the horizon going up)
 - The red circle shows **sunset** (when the sun crosses the horizon going down)
 
@@ -62,7 +62,7 @@ Point out to students:
 Ask students to observe and answer these questions as you move the time slider:
 
 1. **Morning Questions**:
-   - Click "Dawn" (6:00 AM). Ask: "Is the sun above or below the horizon?"
+   - Click "Morning" (6:00 AM). Ask: "Is the sun above or below the horizon?"
    - "What color is the area below the horizon?" (Blue - this represents night)
    - "Is it daytime or nighttime at 6:00 AM?" (Look at the stats - it should show the sun is rising)
 
@@ -72,7 +72,7 @@ Ask students to observe and answer these questions as you move the time slider:
    - "Look at the altitude number - how high is the sun?" (Around 45° at this latitude)
 
 3. **Evening Questions**:
-   - Click "Dusk" (6:00 PM). Ask: "What's happening to the sun now?"
+   - Click "Evening" (6:00 PM). Ask: "What's happening to the sun now?"
    - "How is this different from dawn?" (Sun is setting instead of rising)
 
 4. **Night Questions**:
@@ -80,7 +80,7 @@ Ask students to observe and answer these questions as you move the time slider:
    - "Can we see the sun when it's below the horizon?" (No - that's why it's nighttime!)
 
 **Step 4 - Animation**:
-- Click the play button (purple triangle) to animate the sun's movement
+- Click the play button (▶) to animate the sun's movement
 - Watch together as the sun rises, reaches its highest point, and sets
 - Ask: "Which direction does the sun move?" (Left to right, or east to west)
 
@@ -149,7 +149,7 @@ Sun's Journey Across the Sky
 **For Students Needing Support**:
 1. **Time of Day Match**: Give students pictures of morning, noon, and evening activities. Have them use the app to match each picture to the sun's position.
 
-2. **Daylight Detective**: Use only the four time presets (Midnight, Dawn, Noon, Dusk) and one season. Focus on identifying when the sun is up vs. down.
+2. **Daylight Detective**: Use only the four time presets (Midnight, Morning, Noon, Evening) and one season. Focus on identifying when the sun is up vs. down.
 
 ### Connections to Other Subjects
 
@@ -227,7 +227,7 @@ By the end of this lesson, students will be able to:
 - **Seasons**: The four divisions of the year (spring, summer, fall, winter) with different weather patterns
 - **Equinox**: A day when daylight and nighttime are equal (about 12 hours each) - happens in March and September
 - **Solstice**: A day when we have the most (summer) or least (winter) daylight - happens in June and December
-- **Tilt**: Earth is tilted on its axis at 23.45 degrees, which causes seasons
+- **Tilt**: Earth is tilted on its axis at 23.4 degrees, which causes seasons
 - **Solar altitude**: How high the sun gets in the sky (higher = warmer temperatures)
 
 ### Introduction (10 minutes)
@@ -253,7 +253,7 @@ Take student predictions. Common (incorrect) answer: "Because Earth is closer to
 **Setup**:
 - Open Sun in Sky app in "Day" view
 - Set latitude to 45° (Mid) - this is about where most US students live
-- Keep axial tilt at 23.45° (Earth's tilt)
+- Keep axial tilt at 23.4° (Earth's tilt)
 
 **Investigation - March Equinox (First Day of Spring)**:
 1. Click "Mar Equinox" button
@@ -298,10 +298,10 @@ Take student predictions. Common (incorrect) answer: "Because Earth is closer to
 1. Switch to "Year" view mode
 2. Click "Noon" button (this keeps the time at noon throughout the year)
 3. Point out the season markers:
-   - Green line: Spring equinox
-   - Yellow line: Summer solstice
-   - Orange line: Fall equinox
-   - Blue line: Winter solstice
+   - Green line: March equinox
+   - Yellow line: June solstice
+   - Orange line: September equinox
+   - Blue line: December solstice
 
 **Guided Observation**:
 - "Look at the overall shape. Does it look like any letter?" (Like a hill or curve)
@@ -310,7 +310,7 @@ Take student predictions. Common (incorrect) answer: "Because Earth is closer to
 - "How would you describe the change from winter to summer?" (The sun gradually gets higher)
 
 **Animation Exploration**:
-1. Click the play button and watch the purple dot move through the year
+1. Click the play button and watch the sun symbol move through the year
 2. "Watch how the sun's noon height changes slowly over the year"
 3. "Notice how the sun 'climbs' from winter to summer, then 'falls' from summer to winter"
 
@@ -377,7 +377,7 @@ Have students create a simple diagram showing:
    - Write a paragraph: "Life on a planet with no seasons would be..."
 
 3. **Extreme Tilt Planet (Uranus)**:
-   - Set axial tilt to 82.2° (Uranus preset)
+   - Set axial tilt to 97.8° (Uranus preset)
    - Set latitude to 45° and explore the seasons
    - "How are seasons different on Uranus?"
    - Research: What would seasons be like on Uranus?
@@ -482,8 +482,8 @@ By the end of this lesson, students will be able to:
 - **Equator**: An imaginary line around the middle of Earth at 0° latitude
 - **North Pole**: The northernmost point on Earth at 90° North latitude
 - **South Pole**: The southernmost point on Earth at 90° South latitude
-- **Tropics**: Special latitude lines at 23.45° North and South where the sun can be directly overhead
-- **Arctic Circle**: Special latitude line at 66.55° North (and Antarctic at 66.55° South) where midnight sun occurs
+- **Tropics**: Special latitude lines at 23.4° North and South where the sun can be directly overhead
+- **Arctic Circle**: Special latitude line at 66.6° North (and Antarctic at 66.6° South) where midnight sun occurs
 
 ### Introduction (10 minutes)
 
@@ -581,7 +581,7 @@ Give pairs of students 5-6 minutes to explore latitudes freely:
 1. "Find a latitude where summer day is exactly 18 hours long"
 2. "Find the latitude that has the biggest difference between summer and winter daylight"
 3. "Find a latitude where you get midnight sun in summer"
-4. "Test the Tropics (23.45°) - what's special about this latitude?"
+4. "Test the Tropics (23.4°) - what's special about this latitude?"
 
 **Share Discoveries**: Have 2-3 pairs share something interesting they found
 
@@ -1143,13 +1143,13 @@ This lesson sets up perfectly for a "Where Should We Build?" project where stude
 **Essential Buttons**:
 - **Play/Pause**: Animates the sun's movement (purple ▶ / red ⏸)
 - **Date Presets**: Mar Equinox, Jun Solstice, Sep Equinox, Dec Solstice
-- **Time Presets**: Midnight, Dawn, Noon, Dusk
-- **Latitude Presets**: Equator (0°), Tropic (23.45°), Mid (45°), Arctic (66.55°), Pole (90°)
+- **Time Presets**: Midnight, Morning, Noon, Evening
+- **Latitude Presets**: Equator (0°), Tropic (23.4°), Mid (45°), Arctic (66.6°), Pole (90°)
 
 **Reading the Graph**:
 - **Orange dashed line**: The horizon (0°)
 - **Curved line**: The sun's path
-- **Purple dot**: Current sun position
+- **Sun symbol**: Current sun position
 - **Orange circle**: Sunrise
 - **Red circle**: Sunset
 - **Gray dashed line**: Equinox reference (Day view only)
@@ -1158,7 +1158,7 @@ This lesson sets up perfectly for a "Where Should We Build?" project where stude
 **Key Numbers to Watch**:
 - **Altitude**: How high the sun is (0° = horizon, 90° = directly overhead)
 - **Daylight Hours**: Total time sun is above horizon
-- **Declination**: Sun's position relative to equator (-23.45° to +23.45°)
+- **Declination**: Sun's position relative to equator (-23.4° to +23.4°)
 
 ### Common Questions & Simple Answers
 
@@ -1175,7 +1175,7 @@ A: At latitudes above the Arctic Circle (66.6°), Earth's tilt during summer mea
 A: Yes! On the equinox (March 20 and September 22), everywhere on Earth has about 12 hours of daylight.
 
 **Q: Why are there tropics and arctic circles?**
-A: They're mathematical results of Earth's 23.45° tilt. The tropics (at ±23.45°) mark where the sun can be directly overhead. The arctic circles (at ±66.55°) mark where midnight sun and polar night occur.
+A: They're mathematical results of Earth's 23.4° tilt. The tropics (at ±23.4°) mark where the sun can be directly overhead. The arctic circles (at ±66.6°) mark where midnight sun and polar night occur.
 
 ### Vocabulary Support - Simple Definitions for Students
 
